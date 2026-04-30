@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Biology HL — Themes C & D | Revision Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f172a; --surface:#1e293b; --card:#1e293b; --border:#334155;
+  --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --gold:#f59e0b;
+  --font-head:'DM Serif Display',serif; --font-body:'DM Sans',sans-serif;
+  --active:#10b981; --active-dim:rgba(16,185,129,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-30%;right:-20%;width:65vw;height:65vw;background:radial-gradient(circle,rgba(16,185,129,0.05) 0%,transparent 65%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-30%;left:-20%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(245,158,11,0.04) 0%,transparent 65%);pointer-events:none;z-index:0}
+
+/* HEADER */
+header{position:relative;z-index:10;text-align:center;padding:3rem 2rem 2.5rem;background:linear-gradient(180deg,rgba(16,185,129,0.13) 0%,rgba(16,185,129,0.04) 60%,transparent 100%);border-bottom:1px solid var(--border)}
+.badge-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.3rem}
+.badge{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .85rem;border-radius:100px}
+.badge.g{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#34d399}
+.badge.b{background:rgba(96,165,250,.13);border:1px solid rgba(96,165,250,.3);color:#93c5fd}
+.badge.o{background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.35);color:var(--gold)}
+header h1{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.6rem);font-weight:400;background:linear-gradient(135deg,#fff 40%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.7rem;line-height:1.1}
+header p{color:var(--muted);font-size:.95rem}
+.hstats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:.65rem 1.3rem;text-align:center}
+.stat-n{font-family:var(--font-head);font-size:1.4rem;color:#34d399;display:block}
+.stat-l{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+/* HOME */
+#home{position:relative;z-index:1;padding:2.5rem 2rem 5rem;max-width:1400px;margin:0 auto}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem}
+.sec-title{font-family:var(--font-head);font-size:1.35rem;font-weight:400;letter-spacing:-.01em}
+.sec-sub{font-size:.76rem;color:var(--muted);margin-top:.2rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap}
+.pill{font-size:.69rem;font-weight:600;padding:.28rem .75rem;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .18s;font-family:var(--font-body);letter-spacing:.05em}
+.pill:hover,.pill.active{background:var(--active-dim);border-color:rgba(16,185,129,.4);color:#34d399}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
+
+/* TILE */
+.tile{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .26s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.tile:hover{border-color:var(--tc);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 25px var(--tg)}
+.tile-banner{position:relative;height:116px;overflow:hidden}
+.tile-banner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;filter:brightness(.85)}
+.tile:hover .tile-banner img{transform:scale(1.06)}
+.tile-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.32rem}
+.tile-code{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);font-family:var(--font-body)}
+.tile-emoji{font-size:2.5rem;line-height:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.tile-theme{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);background:rgba(0,0,0,.35);padding:.16rem .5rem;border-radius:100px;font-family:var(--font-body)}
+.tile-body{padding:1.1rem 1.2rem 1.2rem}
+.hl-pill{display:inline-block;font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.14rem .42rem;border-radius:4px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.3);color:var(--gold);margin-bottom:.45rem}
+.tile-name{font-family:var(--font-head);font-size:.96rem;font-weight:400;color:var(--text);line-height:1.3;margin-bottom:.35rem}
+.tile-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+.tile-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--border)}
+.ttags{display:flex;gap:.35rem}
+.ttag{font-size:.6rem;font-weight:600;padding:.17rem .48rem;border-radius:4px;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border)}
+.tarrow{font-size:.95rem;font-weight:700;transition:transform .2s}
+.tile:hover .tarrow{transform:translateX(4px)}
+
+/* TOPIC VIEW */
+#topic{display:none;position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:2rem 2rem 5rem;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.back-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font-body);font-size:.83rem;font-weight:600;padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:1.8rem}
+.back-btn:hover{border-color:var(--active);color:var(--active);background:var(--active-dim)}
+.hero{position:relative;height:150px;border-radius:16px;overflow:hidden;margin-bottom:1.8rem;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+.hero-ov{position:absolute;inset:0;display:flex;align-items:center;padding:2rem;gap:1.3rem}
+.hero-emoji{font-size:3rem;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+.hero-badge{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.27rem .82rem;border-radius:100px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;margin-bottom:.5rem}
+.hero-title{font-family:var(--font-head);font-size:clamp(1.3rem,3vw,2rem);font-weight:400;color:#fff;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero-sub{color:rgba(255,255,255,.72);font-size:.83rem;margin-top:.28rem}
+
+/* TABS */
+.tabs{display:flex;gap:.35rem;margin-bottom:1.8rem;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:.32rem;width:fit-content}
+.tab-btn{font-family:var(--font-body);font-size:.85rem;font-weight:600;padding:.52rem 1.4rem;border-radius:8px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.tab-btn.active{background:var(--active);color:#000;font-weight:700}
+.tab-btn:not(.active):hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+/* NOTES */
+.notes-body{display:grid;gap:1.35rem}
+.ns{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.6rem;border-left:3px solid var(--active)}
+.ns h3{font-family:var(--font-head);font-size:1rem;font-weight:400;color:var(--active);margin-bottom:.9rem}
+.ns p{font-size:.87rem;color:#cbd5e1;line-height:1.85;margin-bottom:.7rem}
+.ns p:last-child{margin-bottom:0}
+.ns ul{margin-left:1.1rem;font-size:.87rem;color:#cbd5e1;line-height:1.9}
+.ns ul li{margin-bottom:.15rem}
+.ns strong{color:var(--active);font-weight:700}
+.ns em{color:#f1f5f9;font-style:italic}
+.hl-tag{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.13rem .42rem;border-radius:4px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.28);color:var(--gold);margin-left:.5rem;vertical-align:middle}
+.kt{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;margin:.7rem 0}
+.kt .term{color:var(--active);font-weight:700;font-size:.91rem}
+.kt .def{color:#cbd5e1;margin-top:.25rem;line-height:1.65;font-size:.84rem}
+.ib{border-radius:9px;padding:.85rem 1rem;margin:.7rem 0}
+.ib.g{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2)}
+.ib.o{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)}
+.ib.b{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2)}
+.ib-lbl{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.38rem}
+.ib.g .ib-lbl{color:var(--accent)}
+.ib.o .ib-lbl{color:var(--gold)}
+.ib.b .ib-lbl{color:#93c5fd}
+.ib p{font-size:.84rem;color:#cbd5e1;margin:0}
+.ntbl{width:100%;border-collapse:collapse;font-size:.82rem;margin:.7rem 0}
+.ntbl th{background:rgba(255,255,255,.06);color:var(--active);padding:.62rem .85rem;text-align:left;font-weight:700;border-bottom:1px solid var(--border)}
+.ntbl td{padding:.58rem .85rem;border-bottom:1px solid rgba(51,65,85,.5);color:#cbd5e1;vertical-align:top}
+.ntbl tr:last-child td{border-bottom:none}
+.ntbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/* CARDS */
+#fc-view{display:none;animation:fadeIn .25s ease}
+.fc-info{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.1rem;margin-bottom:1.4rem;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.55rem}
+.fc-n{color:var(--active);font-weight:800;font-size:1rem}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:1.1rem}
+.fc{height:205px;perspective:1000px;cursor:pointer}
+.fc-in{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.fc.flipped .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between}
+.fc-f{background:var(--card);border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.fc-b{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--active);transform:rotateY(180deg)}
+.fc-num{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--active);opacity:.7;font-family:var(--font-body)}
+.fc-q{font-size:.87rem;font-weight:500;color:var(--text);line-height:1.55;flex:1;display:flex;align-items:center;padding:.35rem 0}
+.fc-a{font-size:.82rem;color:#cbd5e1;line-height:1.65;flex:1;display:flex;align-items:center;padding:.35rem 0}
+.fc-hint{font-size:.6rem;color:var(--muted);text-align:right;opacity:.6}
+.fc-albl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--active);opacity:.7;font-family:var(--font-body)}
+
+@media(max-width:640px){
+  .grid,.cgrid{grid-template-columns:1fr}
+  #home,#topic{padding:1.2rem .9rem 3rem}
+  .hero-ov{padding:1.2rem;gap:.9rem}
+  .hero-emoji{font-size:2.3rem}
+  header{padding:2.5rem 1.2rem 2rem}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge-row">
+    <span class="badge g">IB Biology HL</span>
+    <span class="badge o">Phase 2 of 3</span>
+    <span class="badge b">Themes C &amp; D</span>
+  </div>
+  <h1>IB Biology HL<br><em style="font-size:.55em;opacity:.8;font-style:italic">Themes C &amp; D — Revision Hub</em></h1>
+  <p>Official IB sub-topic codes · 20 sub-topics · 400 flashcards · Full HL notes</p>
+  <div class="hstats">
+    <div class="stat"><span class="stat-n">20</span><span class="stat-l">Sub-topics</span></div>
+    <div class="stat"><span class="stat-n">400</span><span class="stat-l">Flashcards</span></div>
+    <div class="stat"><span class="stat-n">C &amp; D</span><span class="stat-l">Themes</span></div>
+    <div class="stat"><span class="stat-n">HL</span><span class="stat-l">Content Flagged</span></div>
+  </div>
+</header>
+
+<div id="home">
+  <div class="sec-hdr">
+    <div>
+      <div class="sec-title">Sub-topics by Theme</div>
+      <div class="sec-sub">Click any tile to open notes and flashcards</div>
+    </div>
+    <div class="pills">
+      <button class="pill active" onclick="filter('all',this)">All</button>
+      <button class="pill" onclick="filter('C',this)">Theme C</button>
+      <button class="pill" onclick="filter('D',this)">Theme D</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="topic">
+  <button class="back-btn" onclick="goHome()">← All Sub-topics</button>
+  <div class="hero">
+    <img id="h-img" src="" alt="">
+    <div class="hero-ov" id="h-ov">
+      <div class="hero-emoji" id="h-emoji"></div>
+      <div>
+        <div class="hero-badge" id="h-badge"></div>
+        <div class="hero-title" id="h-title"></div>
+        <div class="hero-sub" id="h-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" id="t-notes" onclick="showTab('notes')">📋 Notes</button>
+    <button class="tab-btn" id="t-fc" onclick="showTab('fc')">🃏 Flashcards (<span id="fc-count">20</span>)</button>
+  </div>
+  <div id="notes-view"></div>
+  <div id="fc-view">
+    <div class="fc-info">🃏 <span><span class="fc-n" id="fc-total">20</span> flashcards — tap to reveal answer, tap again to flip back</span></div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</div>
+
+<script>
+const T={
+  C:{name:"Interaction and Interdependence",col:"#0891b2"},
+  D:{name:"Continuity and Change",col:"#7c3aed"}
+};
+
+const topics=[
+/* ══════════════════════════════════════════════
+   THEME C — Interaction and Interdependence
+══════════════════════════════════════════════ */
+{
+  code:"C1.1",theme:"C",title:"Enzymes and Metabolism",emoji:"⚗️",
+  col:"#0891b2",ov:"rgba(4,60,80,0.76)",
+  img:"https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&q=80",
+  desc:"Enzyme structure, induced fit, kinetics, inhibition, allosteric regulation, metabolic pathways",
+  hl:true,
+  notes:`
+<div class="ns"><h3>⚗️ Enzymes as Biological Catalysts</h3>
+<div class="kt"><div class="term">Enzyme</div><div class="def">A globular protein that acts as a biological catalyst — lowers activation energy of a reaction without being consumed. Each enzyme is specific to one substrate (or group of structurally similar substrates).</div></div>
+<p>The <strong>active site</strong> has a precise 3D shape complementary to the substrate. The <strong>induced fit model</strong> (more accurate than lock-and-key) proposes that the active site changes shape slightly when the substrate binds — maximising fit and catalytic efficiency.</p>
+<p>Enzymes are not consumed; a single enzyme molecule can catalyse thousands of reactions per second (high turnover number).</p>
+</div>
+<div class="ns"><h3>📊 Enzyme Kinetics <span class="hl-tag">HL</span></h3>
+<p><strong>Michaelis-Menten kinetics:</strong> as [S] increases, rate increases then plateaus at Vmax (all active sites occupied). Km = [S] at half Vmax — measures enzyme-substrate affinity. Low Km = high affinity.</p>
+<p><strong>Lineweaver-Burk (double reciprocal) plot:</strong> 1/v vs 1/[S]. Y-intercept = 1/Vmax; X-intercept = −1/Km. Allows precise determination of kinetic constants and identification of inhibitor type.</p>
+<table class="ntbl">
+<tr><th>Inhibitor type</th><th>Binds where</th><th>Effect on Km</th><th>Effect on Vmax</th></tr>
+<tr><td>Competitive</td><td>Active site</td><td>Increases (↑)</td><td>Unchanged</td></tr>
+<tr><td>Non-competitive</td><td>Allosteric site</td><td>Unchanged</td><td>Decreases (↓)</td></tr>
+<tr><td>Uncompetitive</td><td>Enzyme-substrate complex</td><td>Decreases (↓)</td><td>Decreases (↓)</td></tr>
+</table>
+</div>
+<div class="ns"><h3>🔄 Metabolic Pathways and Regulation <span class="hl-tag">HL</span></h3>
+<p>Metabolism = all chemical reactions in a cell. <strong>Anabolic</strong>: build large molecules (require energy). <strong>Catabolic</strong>: break down molecules (release energy).</p>
+<p><strong>End-product (feedback) inhibition:</strong> product of a pathway inhibits an earlier enzyme (usually allosteric) → prevents overproduction → conserves resources. Example: threonine → isoleucine pathway (threonine deaminase inhibited by isoleucine).</p>
+<p><strong>Allosteric regulation:</strong> small molecule binds allosteric site → conformational change → activates or inhibits enzyme. Key regulatory mechanism for metabolic control.</p>
+<div class="ib o"><div class="ib-lbl">HL — Cooperativity</div><p>Some enzymes (e.g. haemoglobin, ATCase) show cooperative kinetics — binding of one substrate increases affinity for subsequent substrates → sigmoidal v vs [S] curve rather than hyperbolic. Enhances sensitivity to small changes in substrate concentration.</p></div>
+</div>
+<div class="ns"><h3>🌡️ Environmental Factors Affecting Enzyme Activity</h3>
+<ul>
+<li><strong>Temperature:</strong> ↑ temp → more kinetic energy → more collisions → ↑ rate, up to optimum; above optimum → denaturation (H-bonds, ionic bonds disrupted → 3D shape lost permanently)</li>
+<li><strong>pH:</strong> each enzyme has optimum pH; extremes disrupt ionic bonds and H-bonds → change active site shape → denaturation</li>
+<li><strong>Substrate concentration:</strong> ↑[S] → ↑ rate until Vmax (all active sites saturated)</li>
+<li><strong>Enzyme concentration:</strong> ↑[E] → ↑ rate (proportional) if substrate is in excess</li>
+<li><strong>Cofactors/coenzymes:</strong> inorganic ions (Mg²⁺, Zn²⁺) or organic coenzymes (NAD⁺, FAD, CoA) — required for some enzymes; without them, enzyme is inactive (apoenzyme)</li>
+</ul>
+</div>`,
+  cards:[
+    ["State the induced fit model of enzyme action","When substrate binds, the active site changes shape to fit more precisely around the substrate — increases catalytic efficiency. More accurate than the rigid lock-and-key model."],
+    ["What is Km and what does a low Km indicate? (HL)","Km = [S] at half-maximum velocity (Vmax/2). Low Km = high affinity — enzyme reaches half-max rate at low substrate concentration; binds substrate tightly."],
+    ["How does competitive inhibition affect Km and Vmax? (HL)","Km increases (apparent affinity decreases); Vmax is UNCHANGED — competitive inhibitor occupies active site but can be outcompeted by excess substrate."],
+    ["How does non-competitive inhibition affect Km and Vmax? (HL)","Vmax decreases (fewer effective enzymes); Km unchanged — inhibitor binds allosteric site, cannot be overcome by adding more substrate."],
+    ["What is the Lineweaver-Burk plot? What are its intercepts? (HL)","Double reciprocal plot: 1/v (y-axis) vs 1/[S] (x-axis). Y-intercept = 1/Vmax; X-intercept = −1/Km. Used to distinguish inhibitor types."],
+    ["How does competitive inhibition appear on a Lineweaver-Burk plot? (HL)","Lines intersect ON the y-axis (same Vmax); x-intercept changes (becomes smaller magnitude → higher apparent Km)."],
+    ["What is end-product inhibition? Give an example","The final product of a metabolic pathway inhibits an enzyme early in the pathway (usually allosteric). Example: isoleucine inhibits threonine deaminase — prevents overproduction."],
+    ["What is the difference between anabolism and catabolism?","Anabolism: synthesis of complex molecules from simple ones — requires energy (endergonic). Catabolism: breakdown of complex molecules — releases energy (exergonic)."],
+    ["What is an allosteric site? How does allosteric regulation work? (HL)","A site on the enzyme other than the active site. Regulatory molecule binds → conformational change in active site → enzyme activated or inhibited. Does not compete with substrate."],
+    ["What is cooperativity in enzyme kinetics? (HL)","Binding of one substrate molecule increases the affinity of remaining subunits for substrate → sigmoidal kinetics curve. Seen in multi-subunit enzymes (e.g. ATCase, haemoglobin)."],
+    ["Why do enzymes denature above their optimum temperature?","Excessive heat breaks H-bonds and ionic bonds maintaining tertiary structure → active site permanently changes shape → substrate no longer fits → irreversible loss of function."],
+    ["What is the difference between a cofactor and a coenzyme?","Cofactor: non-protein helper (inorganic metal ions Mg²⁺, Zn²⁺ or organic). Coenzyme: organic cofactor (NAD⁺, FAD, CoA) — usually loosely bound and regenerated. Prosthetic group: permanently bound cofactor."],
+    ["What is an apoenzyme? A holoenzyme?","Apoenzyme: inactive protein portion of enzyme without its cofactor. Holoenzyme: apoenzyme + cofactor = fully active enzyme."],
+    ["How does enzyme concentration affect reaction rate?","Increasing enzyme concentration increases rate proportionally (more active sites available), provided substrate is in excess. No effect once substrate becomes limiting."],
+    ["Why is it important that enzymes are not consumed in reactions?","A single enzyme molecule can catalyse the same reaction repeatedly (recycled after each reaction) → small amounts of enzyme can drive large amounts of substrate conversion."],
+    ["What is activation energy? How do enzymes lower it?","Energy required to initiate a reaction. Enzymes lower activation energy by: orienting substrates correctly, stabilising transition state, providing alternative reaction pathway — reaction proceeds faster at body temperature."],
+    ["What happens to enzyme activity in strongly alkaline conditions?","Excess OH⁻ ions neutralise positively charged R-groups → disrupt ionic bonds in tertiary structure → active site distorts → enzyme activity decreases → denaturation if extreme."],
+    ["What is substrate specificity? Give two examples","Each enzyme catalyses only one reaction (or class of reactions). Example: amylase only hydrolyses starch (α-1,4 glycosidic bonds); pepsin only cleaves peptide bonds adjacent to aromatic amino acids."],
+    ["How is metabolic flux controlled in cells? (HL)","By regulating rate-limiting enzymes (often the first committed step) through: substrate availability, end-product inhibition, allosteric activation/inhibition, covalent modification (phosphorylation), gene expression changes."],
+    ["What is the significance of the sigmoidal curve in cooperative enzymes? (HL)","Sigmoidal shape means the enzyme is relatively insensitive to small [S] changes at low concentrations, but responds very sharply to [S] changes near the inflection point — acts as a molecular switch."]
+  ]
+},
+{
+  code:"C1.2",theme:"C",title:"Cell Respiration",emoji:"⚡",
+  col:"#ea580c",ov:"rgba(90,30,5,0.76)",
+  img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80",
+  desc:"Glycolysis, link reaction, Krebs cycle, oxidative phosphorylation, anaerobic pathways",
+  hl:true,
+  notes:`
+<div class="ns"><h3>⚡ Overview of Cell Respiration</h3>
+<p>Cell respiration: controlled oxidation of organic molecules to release energy (ATP). Overall equation: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~30 ATP.</p>
+<p>Four stages: <strong>Glycolysis</strong> (cytoplasm) → <strong>Link reaction</strong> (mitochondrial matrix) → <strong>Krebs cycle</strong> (matrix) → <strong>Oxidative phosphorylation</strong> (inner mitochondrial membrane).</p>
+<p>Redox coenzymes NAD⁺/NADH and FAD/FADH₂ transfer electrons (as hydride/H⁻) from substrate oxidation to the electron transport chain.</p>
+</div>
+<div class="ns"><h3>1️⃣ Glycolysis (Cytoplasm)</h3>
+<ul>
+<li>Glucose (6C) phosphorylated × 2 (costs 2 ATP) → fructose-1,6-bisphosphate</li>
+<li>Split into 2 × triose phosphate (3C) → 2 × pyruvate (3C)</li>
+<li>Yield per glucose: <strong>net 2 ATP</strong> (substrate-level phosphorylation) + <strong>2 NADH</strong> + 2 pyruvate</li>
+<li>Occurs in cytoplasm — no oxygen required</li>
+<li>Key enzymes: hexokinase, phosphofructokinase (PFK, rate-limiting, allosterically regulated), pyruvate kinase</li>
+</ul>
+</div>
+<div class="ns"><h3>2️⃣ Link Reaction + 3️⃣ Krebs Cycle <span class="hl-tag">HL</span></h3>
+<p><strong>Link reaction:</strong> pyruvate (3C) + NAD⁺ + CoA → acetyl-CoA (2C) + CO₂ + NADH. Pyruvate dehydrogenase complex. Per glucose: 2 CO₂ + 2 NADH + 2 acetyl-CoA.</p>
+<p><strong>Krebs cycle (per turn):</strong> Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C) → oxaloacetate (4C) regenerated. Produces: <strong>3 NADH + 1 FADH₂ + 1 ATP + 2 CO₂</strong>. Per glucose (×2): 6 NADH, 2 FADH₂, 2 ATP, 4 CO₂.</p>
+<div class="ib o"><div class="ib-lbl">HL — Key Krebs intermediates</div><p>Citrate (6C) → isocitrate → α-ketoglutarate (5C, CO₂ lost) → succinyl-CoA (4C, CO₂ lost) → succinate → fumarate → malate → oxaloacetate (4C, regenerated). Succinyl-CoA → succinate step produces ATP directly (substrate-level).</p></div>
+</div>
+<div class="ns"><h3>4️⃣ Oxidative Phosphorylation <span class="hl-tag">HL</span></h3>
+<p>NADH and FADH₂ donate electrons to electron transport chain (Complexes I–IV) on inner mitochondrial membrane. Electron flow → protons pumped from matrix → intermembrane space → proton gradient. Protons flow back through <strong>ATP synthase</strong> (chemiosmosis) → ATP synthesis.</p>
+<p>O₂ is the final electron acceptor (Complex IV) → H₂O formed. Net ~28 ATP from oxidative phosphorylation per glucose (NADH ≈ 2.5 ATP each; FADH₂ ≈ 1.5 ATP each).</p>
+<p><strong>Total yield per glucose:</strong> Glycolysis 2 + Link/Krebs 4 + Oxidative phosphorylation ~26–28 = <strong>~30–32 ATP</strong> (actual; theoretical maximum ~38).</p>
+<div class="ib g"><div class="ib-lbl">Anaerobic respiration</div><p>No oxygen → ETC stops → NADH cannot be reoxidised → glycolysis stops. Anaerobic: pyruvate reduced to lactate (animals; NADH → NAD⁺) or ethanol + CO₂ (yeast). Net 2 ATP only. Lactate → liver (Cori cycle); oxidised or converted to glucose.</p></div>
+</div>`,
+  cards:[
+    ["Where does glycolysis occur? What are its products?","Cytoplasm. Products per glucose: 2 pyruvate + net 2 ATP + 2 NADH (4 ATP made, 2 invested; also 2 water produced)."],
+    ["What is the net ATP yield of glycolysis and why is it 'net'?","Net 2 ATP — 4 ATP are produced by substrate-level phosphorylation but 2 ATP are invested to phosphorylate glucose at the start."],
+    ["What happens in the link reaction? (HL)","Pyruvate (3C) is oxidatively decarboxylated → acetyl-CoA (2C) + CO₂ + NADH. Catalysed by pyruvate dehydrogenase complex. Per glucose: 2 NADH + 2 CO₂ + 2 acetyl-CoA."],
+    ["What does one turn of the Krebs cycle produce? (HL)","3 NADH + 1 FADH₂ + 1 ATP (substrate-level) + 2 CO₂. Oxaloacetate is regenerated. Two turns per glucose."],
+    ["Name the 8 carbon intermediates of the Krebs cycle in order (HL)","Oxaloacetate(4C) → Citrate(6C) → Isocitrate(6C) → α-Ketoglutarate(5C) → Succinyl-CoA(4C) → Succinate(4C) → Fumarate(4C) → Malate(4C) → Oxaloacetate(4C)"],
+    ["How does the electron transport chain generate ATP? (HL)","NADH/FADH₂ donate electrons to ETC complexes → electron flow drives proton pumping into intermembrane space → proton gradient → H⁺ flows through ATP synthase → chemiosmosis → ATP."],
+    ["What is the final electron acceptor in aerobic respiration? What is formed?","Oxygen (O₂) — accepts electrons from Complex IV (cytochrome c oxidase) → combines with H⁺ → water (H₂O). Without O₂, ETC halts."],
+    ["Why does FADH₂ generate less ATP than NADH? (HL)","FADH₂ donates electrons at Complex II (bypasses Complex I) → fewer H⁺ pumped → smaller proton gradient contribution → ~1.5 ATP vs ~2.5 ATP per NADH."],
+    ["What is chemiosmosis? (HL)","The flow of H⁺ ions back across the inner mitochondrial membrane through ATP synthase, driven by the electrochemical proton gradient — powers ATP synthesis from ADP + Pi."],
+    ["What is the approximate total ATP yield per glucose in aerobic respiration?","~30–32 ATP (actual biological yield). Glycolysis: 2; Link + Krebs: 4; Oxidative phosphorylation: ~26–28. Theoretical maximum is 38 ATP."],
+    ["Why do animal cells produce lactate during anaerobic respiration?","To reoxidise NADH → NAD⁺ (pyruvate + NADH → lactate + NAD⁺). NAD⁺ is needed to accept H in glycolysis — allows glycolysis to continue producing 2 ATP."],
+    ["Why does yeast produce ethanol instead of lactate?","Yeast lacks lactate dehydrogenase — instead uses pyruvate decarboxylase (pyruvate → acetaldehyde + CO₂) and alcohol dehydrogenase (acetaldehyde + NADH → ethanol + NAD⁺)."],
+    ["What is the respiratory quotient (RQ) for carbohydrates? For fats?","Carbohydrates: RQ = 1 (CO₂ produced / O₂ consumed = 1). Fats: RQ ≈ 0.7 (fats are more reduced, need more O₂ relative to CO₂ produced)."],
+    ["How does cyanide inhibit respiration?","Cyanide irreversibly inhibits Complex IV (cytochrome c oxidase) → electrons cannot pass to O₂ → ETC stops → no proton gradient → ATP synthase stops → cells die rapidly."],
+    ["What is substrate-level phosphorylation? Give two examples","ATP synthesis by direct transfer of a phosphate group from a phosphorylated substrate to ADP. Examples: phosphoglycerate kinase in glycolysis; succinyl-CoA synthetase in Krebs cycle."],
+    ["What is the Cori cycle? (HL)","Lactate produced in muscles during intense exercise is transported via blood to the liver → converted back to pyruvate (lactate dehydrogenase) → gluconeogenesis → glucose released → back to muscles."],
+    ["What is phosphofructokinase (PFK) and why is it important?","The key rate-limiting enzyme of glycolysis, catalysing fructose-6-phosphate → fructose-1,6-bisphosphate. Allosterically inhibited by ATP (high energy signal) and activated by AMP (low energy signal)."],
+    ["Where in the mitochondrion are Complexes I–IV located?","The inner mitochondrial membrane (cristae). The matrix contains Krebs cycle enzymes. The intermembrane space accumulates H⁺ during ETC operation."],
+    ["What is the proton motive force? (HL)","The electrochemical gradient of H⁺ across the inner mitochondrial membrane (concentration gradient + electrical gradient). This potential energy drives H⁺ through ATP synthase → ATP synthesis."],
+    ["What happens to respiration rate when oxygen is gradually removed?","Rate of aerobic respiration decreases → glycolysis alone continues → anaerobic pathways begin → ATP production drops dramatically (~15-fold less efficient than aerobic)."]
+  ]
+},
+{
+  code:"C1.3",theme:"C",title:"Photosynthesis",emoji:"🌿",
+  col:"#16a34a",ov:"rgba(10,62,22,0.76)",
+  img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",
+  desc:"Light-dependent reactions, Calvin cycle, photophosphorylation, C3/C4 plants, limiting factors",
+  hl:true,
+  notes:`
+<div class="ns"><h3>☀️ Overview of Photosynthesis</h3>
+<p>Overall equation: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. Two stages: <strong>light-dependent reactions</strong> (thylakoid membranes) and <strong>Calvin cycle / light-independent reactions</strong> (stroma).</p>
+<p>Chloroplast pigments: chlorophyll a (main, absorbs 680/700 nm), chlorophyll b, carotenoids (β-carotene, xanthophylls). Carotenoids extend absorption spectrum and protect against photooxidation.</p>
+</div>
+<div class="ns"><h3>💡 Light-Dependent Reactions <span class="hl-tag">HL</span></h3>
+<p><strong>Non-cyclic photophosphorylation (Z-scheme):</strong></p>
+<ul>
+<li>PSII (P680): light excites electrons → water photolysis (2H₂O → 4H⁺ + 4e⁻ + O₂) → electrons replace those lost</li>
+<li>Electrons pass through plastoquinone → cytochrome b6f complex (H⁺ pumped into lumen) → plastocyanin → PSI</li>
+<li>PSI (P700): light re-energises electrons → ferredoxin → NADP⁺ reductase → NADP⁺ + H⁺ → NADPH</li>
+<li>H⁺ gradient (lumen → stroma) drives ATP synthase (CF₁F₀) → ATP (photophosphorylation)</li>
+<li>Products: ATP + NADPH + O₂</li>
+</ul>
+<p><strong>Cyclic photophosphorylation:</strong> PSI only → electrons cycle back via ferredoxin → cytochrome b6f → plastocyanin → PSI. Only ATP produced (no NADPH, no O₂). Used to adjust ATP:NADPH ratio.</p>
+</div>
+<div class="ns"><h3>🔄 Calvin Cycle (Stroma) <span class="hl-tag">HL</span></h3>
+<ul>
+<li><strong>Carbon fixation:</strong> CO₂ + RuBP (5C) → 2× 3-PGA (3C). Enzyme: RuBisCO. Requires 3 CO₂ per cycle.</li>
+<li><strong>Reduction:</strong> 3-PGA + ATP + NADPH → G3P (glyceraldehyde-3-phosphate). 6 ATP + 6 NADPH per 3 CO₂.</li>
+<li><strong>Regeneration of RuBP:</strong> 5 G3P (5×3C = 15C) → 3 RuBP (3×5C = 15C). Uses 3 ATP.</li>
+<li><strong>Net:</strong> 3 CO₂ + 9 ATP + 6 NADPH → 1 G3P (usable carbon). G3P → glucose, sucrose, starch, amino acids, lipids.</li>
+</ul>
+<div class="ib o"><div class="ib-lbl">HL — Photorespiration and C4 Plants</div><p>At high O₂/low CO₂, RuBisCO uses O₂ instead of CO₂ → phosphoglycolate (2C) not useful → wasteful. C4 plants (maize, sugarcane): CO₂ fixed in mesophyll to oxaloacetate (4C) by PEP carboxylase (no photorespiration) → decarboxylated in bundle sheath → high local CO₂ for RuBisCO → more efficient in hot/dry conditions.</p></div>
+</div>`,
+  cards:[
+    ["What are the two stages of photosynthesis and where do they occur?","Light-dependent reactions: thylakoid membranes (granum). Calvin cycle (light-independent): stroma of chloroplast."],
+    ["What is non-cyclic photophosphorylation? What does it produce? (HL)","Uses PSII and PSI: water splits → O₂ + H⁺ + e⁻ → electrons flow through ETC → PSI → NADPH formed. Products: ATP + NADPH + O₂. The Z-scheme."],
+    ["What is cyclic photophosphorylation? (HL)","Electrons from PSI cycle back through cytochrome b6f → plastocyanin → PSI. Only ATP produced; no NADPH, no water splitting, no O₂. Balances ATP:NADPH ratio."],
+    ["What is the role of water photolysis in PSII? (HL)","2H₂O → 4H⁺ + 4e⁻ + O₂. The electrons replace those lost from P680 reaction centre. H⁺ contribute to lumen proton gradient. O₂ is a by-product released to atmosphere."],
+    ["How is the proton gradient used in the light-dependent reactions? (HL)","H⁺ accumulates in thylakoid lumen (from water splitting + cytochrome b6f pumping) → flows back through ATP synthase (CF₁F₀) into stroma → drives photophosphorylation (ATP synthesis)."],
+    ["What does RuBisCO catalyse? (HL)","Carbon fixation: CO₂ + RuBP (5C) → 2 × 3-PGA (3C). The most abundant enzyme on Earth. Can also react with O₂ (photorespiration) when CO₂:O₂ ratio is low."],
+    ["What are the ATP and NADPH requirements per 3 CO₂ fixed in the Calvin cycle? (HL)","9 ATP + 6 NADPH to fix 3 CO₂ and produce 1 G3P net. (6 ATP + 6 NADPH for reduction; 3 ATP for RuBP regeneration)."],
+    ["What is G3P and what can it be used for?","Glyceraldehyde-3-phosphate — the reduced, energy-rich 3C product of the Calvin cycle. Can be used to synthesise glucose, sucrose (transport), starch (storage), amino acids, fatty acids."],
+    ["What is photorespiration? Why is it wasteful? (HL)","Under high O₂/low CO₂: RuBisCO uses O₂ → phosphoglycolate (2C) formed → must be recycled using ATP and releasing CO₂ → net loss of fixed carbon. Can reduce photosynthesis efficiency by ~25%."],
+    ["How do C4 plants avoid photorespiration? (HL)","PEP carboxylase in mesophyll cells fixes CO₂ into oxaloacetate (4C) — has no O₂ affinity. Transported to bundle sheath → decarboxylated → high local CO₂ concentration → RuBisCO works efficiently."],
+    ["What are the limiting factors of photosynthesis?","Light intensity, CO₂ concentration, temperature (affects enzyme activity), water availability. At any time, the factor in shortest supply limits overall rate."],
+    ["How does light intensity affect photosynthesis?","↑ light → more photon excitation → more electron flow → more ATP/NADPH → faster Calvin cycle. Rate plateaus when CO₂ or temperature becomes limiting."],
+    ["What is the absorption spectrum of chlorophyll?","Chlorophyll a absorbs mainly red (~680 nm) and blue (~430 nm) light; reflects green (~550 nm). Carotenoids absorb blue-green region (~400–550 nm), extending overall absorption."],
+    ["What is the compensation point?","The light intensity at which the rate of photosynthesis exactly equals the rate of respiration — no net gas exchange (CO₂ fixed = CO₂ released; O₂ produced = O₂ consumed)."],
+    ["How does temperature affect the Calvin cycle specifically?","The Calvin cycle is enzyme-dependent (RuBisCO). ↑ temperature → faster enzyme kinetics up to optimum; above optimum → enzyme denaturation → rate falls even if light and CO₂ are plentiful."],
+    ["What experimental method can measure photosynthesis rate?","Count O₂ bubbles from Elodea; measure O₂ with an electrode; DCPIP decolourisation; ¹⁴CO₂ uptake. Vary light intensity, wavelength, CO₂ concentration systematically."],
+    ["Why are carotenoids important accessory pigments?","Extend the range of wavelengths that can be used for photosynthesis (blue-green); transfer energy to chlorophyll a; also protect against excessive light (photooxidation/bleaching)."],
+    ["What happens to G3P molecules that do NOT leave the Calvin cycle?","5 out of every 6 G3P molecules are used to regenerate RuBP (using ATP) — maintaining the cycle. Only 1 G3P net exits per 3 CO₂ fixed."],
+    ["How do plants regulate the ratio of cyclic to non-cyclic photophosphorylation? (HL)","When NADPH accumulates (high ratio) or ADP is limiting, more cyclic photophosphorylation occurs to produce additional ATP without NADPH. Controlled by ferredoxin routing."],
+    ["Compare photosynthesis and respiration as complementary processes","Photosynthesis: CO₂ + H₂O → glucose + O₂ (light energy stored as chemical energy). Respiration: glucose + O₂ → CO₂ + H₂O (chemical energy → ATP). They are reciprocal — products of one are reactants of the other."]
+  ]
+},
+{
+  code:"C2.1",theme:"C",title:"Chemical Signalling",emoji:"🧪",
+  col:"#7c3aed",ov:"rgba(55,15,100,0.76)",
+  img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
+  desc:"Hormones, receptor types, second messenger systems, signal transduction cascades",
+  hl:true,
+  notes:`
+<div class="ns"><h3>📡 Hormone Classification</h3>
+<p>Hormones are chemical messengers secreted by endocrine glands into blood → travel to target cells/organs with specific receptors. Classified by chemical nature:</p>
+<table class="ntbl">
+<tr><th>Type</th><th>Examples</th><th>Solubility</th><th>Receptor location</th><th>Speed of action</th></tr>
+<tr><td>Peptide/protein hormones</td><td>Insulin, glucagon, ADH, GH</td><td>Water-soluble</td><td>Membrane (cannot cross)</td><td>Fast (seconds–minutes)</td></tr>
+<tr><td>Steroid hormones</td><td>Oestrogen, testosterone, cortisol, aldosterone</td><td>Lipid-soluble</td><td>Intracellular (cytoplasm/nucleus)</td><td>Slow (hours)</td></tr>
+<tr><td>Amine hormones</td><td>Adrenaline, thyroxine</td><td>Variable</td><td>Variable</td><td>Variable</td></tr>
+</table>
+</div>
+<div class="ns"><h3>🔗 Signal Transduction — Second Messenger Systems <span class="hl-tag">HL</span></h3>
+<p><strong>cAMP pathway (e.g. adrenaline, glucagon):</strong></p>
+<ul>
+<li>Hormone binds GPCR (G-protein coupled receptor) → G-protein (Gαs subunit) activated → adenylyl cyclase activated → ATP → cAMP</li>
+<li>cAMP activates protein kinase A (PKA) → phosphorylates target enzymes/transcription factors</li>
+<li>Signal terminated by phosphodiesterase (cAMP → AMP)</li>
+<li>Signal amplification: 1 hormone → many G-proteins → many adenylyl cyclase → many cAMP → many PKA → massive amplified response</li>
+</ul>
+<p><strong>IP₃/DAG pathway (e.g. some growth factors, oxytocin):</strong></p>
+<ul>
+<li>Hormone → GPCR (Gq) → phospholipase C → PIP₂ → IP₃ + DAG</li>
+<li>IP₃ → opens Ca²⁺ channels (ER) → ↑ cytoplasmic Ca²⁺</li>
+<li>DAG + Ca²⁺ → activates protein kinase C (PKC)</li>
+</ul>
+</div>
+<div class="ns"><h3>🧬 Steroid Hormone Action <span class="hl-tag">HL</span></h3>
+<p>Steroids cross the plasma membrane (lipid-soluble) → bind intracellular receptor (cytoplasm or nucleus) → receptor-hormone complex acts as transcription factor → binds hormone response element (HRE) in DNA → alters gene transcription → new protein synthesis.</p>
+<p>Effect is <strong>slow but long-lasting</strong> (hours–days) because it requires new protein synthesis. Compared to peptide hormones (fast, short, via second messengers).</p>
+<div class="ib o"><div class="ib-lbl">HL — Signal Amplification</div><p>One adrenaline molecule → activates ~20 G-proteins → each activates 1 adenylyl cyclase → each generates ~100s of cAMP → each activates PKA → each phosphorylates many enzymes → millions of glucose molecules mobilised from one hormone molecule. Explains why hormones are potent at nanomolar concentrations.</p></div>
+</div>`,
+  cards:[
+    ["What is the difference between a water-soluble and a lipid-soluble hormone in terms of receptor location?","Water-soluble (peptide) hormones: cannot cross membrane → bind membrane receptor → second messenger. Lipid-soluble (steroid) hormones: cross membrane → bind intracellular receptor → directly alter gene expression."],
+    ["Describe the cAMP second messenger pathway (HL)","Hormone → GPCR → G-protein activated → adenylyl cyclase → ATP → cAMP → activates PKA → phosphorylates target proteins. Terminated by phosphodiesterase (cAMP → AMP)."],
+    ["What is signal amplification? Why is it important? (HL)","One hormone molecule activates many G-proteins → each activates many adenylyl cyclase → many cAMP → many PKA activations → massive response. Explains why nanomolar hormone concentrations produce large physiological effects."],
+    ["How do steroid hormones alter gene expression? (HL)","Cross membrane → bind cytoplasmic/nuclear receptor → receptor-hormone complex acts as transcription factor → binds hormone response element (HRE) in gene promoter → activates or represses transcription → new protein synthesised."],
+    ["Compare the speed of action of peptide vs steroid hormones","Peptide: fast (seconds–minutes) via second messenger cascades — modifies existing proteins. Steroid: slow (hours–days) — requires new gene transcription and protein synthesis. Steroid effects are longer-lasting."],
+    ["What is a G-protein coupled receptor (GPCR)? (HL)","Transmembrane protein with 7 transmembrane domains, linked to a heterotrimeric G-protein. Hormone binding → conformational change → GDP replaced by GTP on Gα subunit → Gα dissociates → activates effector enzyme."],
+    ["What is the IP₃/DAG pathway? (HL)","Hormone → GPCR (Gq) → phospholipase C cleaves PIP₂ → IP₃ (triggers Ca²⁺ release from ER) + DAG (activates PKC). Both pathways act synergistically to produce the cellular response."],
+    ["What is the role of phosphodiesterase in signal transduction? (HL)","Degrades cAMP → AMP, terminating the signal. Essential for signal duration control. Inhibited by caffeine and theophylline → prolonged cAMP signal (stimulant effects)."],
+    ["Give two examples of peptide hormones and their actions","Insulin: lowers blood glucose (promotes glycogenesis + cellular uptake). ADH: increases water reabsorption in collecting duct (inserts aquaporins)."],
+    ["Give two examples of steroid hormones and their actions","Oestrogen: promotes female secondary sexual characteristics and uterine lining development. Cortisol: promotes gluconeogenesis, anti-inflammatory; stress response."],
+    ["What is a hormone response element (HRE)? (HL)","A specific DNA sequence in the promoter region of a target gene. The steroid hormone-receptor complex binds to HRE → recruits RNA polymerase/transcription machinery → gene expression altered."],
+    ["Why must the same hormone produce different responses in different cell types?","Different cells express different receptor types, different G-proteins, different second messenger pathways, and different target proteins — same signal processed differently."],
+    ["What is autocrine vs paracrine signalling?","Autocrine: cell signals to itself (same molecule). Paracrine: signal acts on nearby cells (locally, not via blood). Endocrine: signal via bloodstream to distant target (hormones)."],
+    ["How does adrenaline increase blood glucose? (HL)","Adrenaline → β-adrenergic GPCR → cAMP → PKA → phosphorylates glycogen phosphorylase (activates) + glycogen synthase (inhibits) → glycogenolysis in liver → glucose released into blood."],
+    ["What is the role of calcium ions in cell signalling? (HL)","Ca²⁺ acts as second messenger: released from ER by IP₃ → binds calmodulin → activates Ca²⁺-calmodulin-dependent kinases → phosphorylates multiple targets. Also activates PKC with DAG."],
+    ["What is tyrosine kinase receptor signalling? (HL)","Receptor with intrinsic kinase activity (e.g. insulin receptor). Ligand binding → receptor dimerisation → autophosphorylation on tyrosine residues → activates downstream signalling (PI3K/Akt pathway for insulin)."],
+    ["How is blood glucose homeostasis achieved through opposing hormones?","Insulin (β-cells): lowers glucose (glycogenesis, cellular uptake). Glucagon (α-cells): raises glucose (glycogenolysis, gluconeogenesis). Antagonistic pair maintains ~5 mmol/L via negative feedback."],
+    ["What distinguishes endocrine from nervous signalling?","Endocrine: chemical messengers via blood, slow, widespread, long-lasting. Nervous: electrical impulses via neurones, fast, specific pathway, short-lived. Both achieve coordination."],
+    ["What is the role of protein kinases in signal transduction? (HL)","Enzymes that transfer phosphate groups from ATP to specific amino acids (Ser, Thr, Tyr) on target proteins → changes protein activity, location, or stability. PKA, PKC, receptor tyrosine kinases are key examples."],
+    ["Why are hormone concentrations in blood extremely low (nanomolar range)?","High receptor affinity + signal amplification means a small number of hormone-receptor interactions → large cellular response. Also limits potential side effects and allows fine control."]
+  ]
+},
+{
+  code:"C2.2",theme:"C",title:"Neural Signalling",emoji:"🧠",
+  col:"#6d28d9",ov:"rgba(45,10,90,0.76)",
+  img:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80",
+  desc:"Action potentials, synaptic transmission, neurotransmitters, reflexes, CNS organisation",
+  hl:true,
+  notes:`
+<div class="ns"><h3>⚡ Resting and Action Potentials</h3>
+<p><strong>Resting membrane potential: −70 mV</strong> (inside negative). Maintained by:</p>
+<ul>
+<li>Na⁺/K⁺ ATPase: pumps 3 Na⁺ OUT and 2 K⁺ IN (electrogenic)</li>
+<li>K⁺ leak channels: K⁺ diffuses out down concentration gradient → inside becomes negative</li>
+<li>[Na⁺] high outside; [K⁺] high inside</li>
+</ul>
+<p><strong>Action potential sequence:</strong> depolarisation (voltage-gated Na⁺ channels open → Na⁺ rushes in → reaches +30 mV) → repolarisation (Na⁺ channels inactivate; K⁺ channels open → K⁺ out) → hyperpolarisation (K⁺ channels slow to close → overshoot below −70 mV) → refractory period (absolute: Na⁺ channels inactivated; relative: only large stimulus can trigger AP).</p>
+<p><strong>All-or-nothing:</strong> AP is always the same size once threshold (~−55 mV) is reached. Intensity encoded by frequency of APs.</p>
+</div>
+<div class="ns"><h3>🔗 Synaptic Transmission <span class="hl-tag">HL</span></h3>
+<ol>
+<li>AP arrives at presynaptic terminal → voltage-gated Ca²⁺ channels open → Ca²⁺ influx</li>
+<li>Ca²⁺ triggers vesicle fusion with presynaptic membrane (exocytosis) → neurotransmitter released into synaptic cleft</li>
+<li>Neurotransmitter diffuses across cleft → binds ligand-gated ion channels (ionotropic) or GPCRs (metabotropic) on postsynaptic membrane</li>
+<li>Ionotropic: ion channel opens directly → fast (ms). Metabotropic: GPCR → second messenger → slower but longer-lasting</li>
+<li>Termination: enzymatic degradation (AChE degrades ACh → choline + acetate; choline recycled), reuptake (transporters), diffusion</li>
+</ol>
+<p><strong>Summation:</strong> temporal (same synapse fires repeatedly) or spatial (multiple synapses fire simultaneously) → EPSP added → may reach threshold → AP.</p>
+</div>
+<div class="ns"><h3>🧬 Neurotransmitters <span class="hl-tag">HL</span></h3>
+<table class="ntbl">
+<tr><th>Neurotransmitter</th><th>Effect</th><th>Ion channel</th><th>Notes</th></tr>
+<tr><td>Acetylcholine (ACh)</td><td>Excitatory (muscle) or inhibitory (cardiac)</td><td>Na⁺ (nicotinic) / K⁺ (muscarinic)</td><td>Degraded by AChE; organophosphates inhibit AChE</td></tr>
+<tr><td>Glutamate</td><td>Excitatory (CNS)</td><td>Na⁺/Ca²⁺ (AMPA, NMDA)</td><td>Most common excitatory NT in brain</td></tr>
+<tr><td>GABA</td><td>Inhibitory (CNS)</td><td>Cl⁻</td><td>Benzodiazepines enhance GABA-A → anxiolytic</td></tr>
+<tr><td>Serotonin</td><td>Mood, sleep</td><td>Various</td><td>SSRIs block reuptake → depression treatment</td></tr>
+<tr><td>Dopamine</td><td>Reward, movement</td><td>GPCRs</td><td>Deficiency → Parkinson's; excess → schizophrenia</td></tr>
+</table>
+<div class="ib o"><div class="ib-lbl">HL — Myelination and conduction speed</div><p>Myelin (Schwann cells — PNS; oligodendrocytes — CNS) insulates axon → current jumps between nodes of Ranvier (saltatory conduction) → faster (up to 120 m/s) vs unmyelinated (~1 m/s). Multiple sclerosis: autoimmune demyelination → impaired conduction.</p></div>
+</div>`,
+  cards:[
+    ["What maintains the resting membrane potential of −70 mV?","Na⁺/K⁺ ATPase (pumps 3 Na⁺ out, 2 K⁺ in) + K⁺ leak channels (K⁺ diffuses out) → inside is negative relative to outside."],
+    ["Describe the sequence of ionic events during an action potential","Na⁺ channels open → Na⁺ in → depolarisation to +30 mV → Na⁺ channels inactivate, K⁺ channels open → K⁺ out → repolarisation → hyperpolarisation → refractory period → resting potential restored."],
+    ["What is the all-or-nothing principle?","Neuron fires a full-sized AP once threshold (−55 mV) is reached, or does not fire at all. AP size is constant regardless of stimulus strength; intensity encoded by AP frequency."],
+    ["What is the absolute refractory period? (HL)","Period during which a second AP is impossible — Na⁺ channels are inactivated (cannot open even with large depolarisation). Ensures APs are unidirectional and limits maximum firing frequency."],
+    ["Describe the steps of synaptic transmission (HL)","AP → presynaptic terminal → voltage-gated Ca²⁺ channels open → Ca²⁺ influx → vesicle fusion → NT exocytosis into cleft → NT binds postsynaptic receptors → ion channels open → EPSP or IPSP."],
+    ["What is the difference between ionotropic and metabotropic receptors? (HL)","Ionotropic: NT directly opens ion channel → fast (ms). Metabotropic (GPCR): NT activates G-protein → second messenger → slower, longer-lasting, amplified effect."],
+    ["How does acetylcholinesterase (AChE) terminate synaptic transmission?","AChE in synaptic cleft rapidly degrades ACh → choline + acetate → choline recycled into presynaptic terminal → resynthesised into ACh. Organophosphate nerve agents inhibit AChE irreversibly."],
+    ["What is temporal summation? What is spatial summation?","Temporal: same presynaptic neurone fires rapidly → EPSPs accumulate before decay. Spatial: multiple presynaptic neurones fire simultaneously → EPSPs from multiple synapses summate. Both can trigger threshold."],
+    ["What ion enters postsynaptic cells at inhibitory synapses? (HL)","Cl⁻ ions enter through GABA-A (and glycine) receptor channels → membrane hyperpolarises (more negative than −70 mV) → harder to reach threshold → inhibitory post-synaptic potential (IPSP)."],
+    ["How does myelination speed up nerve conduction? (HL)","Myelin insulates axon between nodes of Ranvier → ion flow only at nodes → AP 'jumps' (saltatory conduction) → faster propagation (~120 m/s unmyelinated vs 0.5–2 m/s)."],
+    ["What is multiple sclerosis? (HL)","Autoimmune disease: immune system attacks myelin (oligodendrocytes in CNS) → demyelination → slowed/blocked nerve conduction → varied neurological symptoms (weakness, vision, coordination)."],
+    ["Why do SSRIs treat depression? (HL)","SSRIs (e.g. fluoxetine) block serotonin reuptake transporters (SERT) → serotonin stays in cleft longer → prolonged receptor activation → increased serotonergic signalling → improved mood."],
+    ["What is long-term potentiation (LTP)? (HL)","Repeated stimulation of a synapse → enhanced synaptic transmission persisting for hours/days. Involves NMDA receptor activation, Ca²⁺ influx, AMPA receptor insertion. Thought to underlie learning and memory."],
+    ["What neurotransmitter imbalance is linked to Parkinson's disease?","Dopamine deficiency in the substantia nigra → reduced activity in basal ganglia → tremor, rigidity, bradykinesia. Treated with L-DOPA (dopamine precursor that crosses blood-brain barrier)."],
+    ["How are nerve impulses encoded into stimulus intensity?","By frequency of action potentials (rate coding) — stronger stimulus → more frequent APs per second → brain interprets as greater intensity. Spatial coding (which neurons are active) also contributes."],
+    ["What is the neuromuscular junction? What neurotransmitter is released?","Synapse between motor neurone and skeletal muscle fibre. ACh released → binds nicotinic AChR → Na⁺ influx → end-plate potential → muscle AP → Ca²⁺ release from SR → contraction."],
+    ["How do benzodiazepines work? (HL)","Bind to GABA-A receptor (allosteric site) → increase frequency of Cl⁻ channel opening in response to GABA → enhanced inhibitory effect → anxiolytic, sedative, anticonvulsant effects."],
+    ["What are the divisions of the autonomic nervous system and their effects?","Sympathetic (fight-or-flight): ↑ HR, ↑ BP, dilates pupils, inhibits digestion. Parasympathetic (rest-digest): ↓ HR, constricts pupils, stimulates digestion. Both use ACh at ganglia; sympathetic uses NA at effectors."],
+    ["What is the blood-brain barrier? (HL)","Tight junctions between endothelial cells of brain capillaries + astrocyte end-feet → restricts passage of most substances. Protects brain from pathogens/toxins; complicates drug delivery for neurological conditions."],
+    ["What is a receptor potential?","A graded (non-all-or-nothing) potential produced by a sensory receptor in response to a stimulus. Size proportional to stimulus intensity. If threshold is reached → triggers AP in afferent neurone."]
+  ]
+},
+{
+  code:"C3.1",theme:"C",title:"Integration of Body Systems",emoji:"🫀",
+  col:"#be123c",ov:"rgba(100,10,30,0.76)",
+  img:"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=600&q=80",
+  desc:"Cardiac cycle, ECG, blood pressure, thermoregulation, coordination between systems",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🫀 The Cardiac Cycle</h3>
+<p>The heart beats ~70 times/min at rest. Cycle: <strong>Diastole</strong> (heart relaxes, ventricles fill) → <strong>Atrial systole</strong> (atria contract, blood enters ventricles) → <strong>Ventricular systole</strong> (ventricles contract, blood ejected into aorta and pulmonary artery).</p>
+<ul>
+<li>SAN (sinoatrial node) = pacemaker; generates AP ~70/min in right atrium</li>
+<li>AVN (atrioventricular node): delays signal (~0.1 s) → allows atria to finish contracting</li>
+<li>Bundle of His → left and right bundle branches → Purkinje fibres → ventricles contract from apex upwards</li>
+</ul>
+<p><strong>Valves:</strong> AV valves (mitral, tricuspid): open during diastole/atrial systole; close during ventricular systole (prevents backflow). Semilunar valves (aortic, pulmonary): open during ventricular systole; close during diastole.</p>
+</div>
+<div class="ns"><h3>📈 ECG Interpretation <span class="hl-tag">HL</span></h3>
+<p><strong>Normal ECG waves:</strong></p>
+<ul>
+<li><strong>P wave:</strong> atrial depolarisation (SAN fires → atria contract)</li>
+<li><strong>PR interval:</strong> conduction through AVN (delay)</li>
+<li><strong>QRS complex:</strong> ventricular depolarisation (ventricles contract) — atrial repolarisation hidden here</li>
+<li><strong>T wave:</strong> ventricular repolarisation (ventricles relax)</li>
+</ul>
+<p><strong>Abnormal ECGs:</strong> Atrial fibrillation: no P waves, irregular QRS. Ventricular fibrillation: chaotic, no recognisable waves. First-degree heart block: prolonged PR interval. ST elevation: myocardial infarction (heart attack).</p>
+</div>
+<div class="ns"><h3>🌡️ Thermoregulation and System Integration <span class="hl-tag">HL</span></h3>
+<p>Hypothalamus integrates body temperature: peripheral and core thermoreceptors → compare to set point (37°C) → corrective responses:</p>
+<ul>
+<li><strong>Too hot:</strong> vasodilation (skin arterioles dilate → more blood to surface → radiation/convection), sweating (evaporative cooling), reduced metabolic rate, behavioural responses</li>
+<li><strong>Too cold:</strong> vasoconstriction, shivering (involuntary muscle contractions generate heat), piloerection (not effective in humans), brown adipose tissue thermogenesis (in infants/hibernators), ↑ thyroid hormone → ↑ metabolic rate</li>
+</ul>
+<div class="ib o"><div class="ib-lbl">HL — Integration example: exercise response</div><p>Exercise → ↑ CO₂/lactic acid in blood → chemoreceptors in carotid/aortic bodies → medulla oblongata → ↑ breathing rate and depth + ↑ HR (sympathetic nervous system) + vasodilation in skeletal muscle → coordinated response involving respiratory, cardiovascular, and nervous systems.</p></div>
+</div>`,
+  cards:[
+    ["Describe the sequence of the cardiac cycle","Diastole (fill) → Atrial systole (atria contract) → Ventricular systole (ventricles contract, blood ejected) → back to diastole. Duration ~0.8 s at 75 bpm."],
+    ["What is the role of the sinoatrial node (SAN)?","Acts as the heart's natural pacemaker — generates electrical impulses spontaneously at ~70/min → spreads across atria → triggers atrial contraction."],
+    ["Why does the AVN delay the impulse?","Delay (~0.1 s) allows atria to complete contraction and ventricles to fill before ventricular contraction begins — prevents simultaneous atrial and ventricular contraction."],
+    ["What do each of the ECG waves represent? (HL)","P wave: atrial depolarisation. QRS complex: ventricular depolarisation (atrial repolarisation hidden). T wave: ventricular repolarisation. Flat sections = diastole."],
+    ["What does atrial fibrillation look like on an ECG? (HL)","No clear P waves (atria firing chaotically from multiple foci); irregularly irregular QRS complexes. Reduces cardiac efficiency; risk of blood clots/stroke."],
+    ["What does ST elevation on an ECG indicate? (HL)","ST elevation suggests myocardial infarction (heart attack) — ischaemic damage to ventricular myocardium. Requires urgent treatment (thrombolysis or angioplasty)."],
+    ["How do AV valves and semilunar valves coordinate?","AV valves open during diastole (atrial filling) and atrial systole; close when ventricular pressure exceeds atrial pressure. Semilunar valves open when ventricular pressure exceeds aorta/PA pressure; close during diastole."],
+    ["How does the body respond to a rise in core temperature? (HL)","Hypothalamus detects ↑ temperature → vasodilation (↑ blood to skin → heat loss) → sweating (evaporative cooling) → reduced metabolic heat production → behavioural cooling."],
+    ["How does the body respond to a fall in core temperature? (HL)","Vasoconstriction (reduce heat loss) → shivering (muscle ATP → heat) → piloerection → ↑ adrenaline/thyroid hormone → ↑ metabolic rate → behavioural warming."],
+    ["What is brown adipose tissue (BAT) and how does it generate heat? (HL)","Specialised fat tissue in infants and some adults. Contains uncoupling protein (UCP1/thermogenin) in inner mitochondrial membrane → proton gradient dissipated as heat rather than ATP synthesis."],
+    ["How does exercise trigger increased heart rate?","Chemoreceptors detect ↑ CO₂ and ↓ pH → medullary cardiovascular centre → sympathetic nervous system → adrenal medulla (adrenaline) → SAN fires faster → ↑ HR and stroke volume."],
+    ["How does the cardiovascular system adapt during exercise? (HL)","↑ HR and stroke volume → ↑ cardiac output; vasodilation in skeletal muscle (NO, CO₂, lactic acid as signals); vasoconstriction in digestive organs; ↑ blood pressure transiently."],
+    ["What is cardiac output? How is it calculated?","Cardiac output (CO) = Heart rate (HR) × Stroke volume (SV). At rest: ~70 bpm × 70 mL = ~4.9 L/min. During intense exercise: can reach 20–25 L/min in trained athletes."],
+    ["What is the Frank-Starling mechanism? (HL)","Greater ventricular filling (preload) → myocardial fibres stretched → stronger contraction → greater stroke volume. Allows heart to match output to venous return without neural control."],
+    ["How do peripheral chemoreceptors integrate respiration and circulation? (HL)","Carotid and aortic bodies detect ↓ O₂, ↑ CO₂, ↓ pH in blood → signal to medulla → ↑ breathing rate AND ↑ HR → coordinated increase in both gas exchange and blood delivery."],
+    ["What is a positive inotropic effect? (HL)","Increased force of cardiac muscle contraction without change in heart rate. Caused by: adrenaline (via β1 adrenergic receptor → cAMP → PKA → phospholamban inhibited → more Ca²⁺ available)."],
+    ["How is blood pressure regulated by the baroreceptor reflex?","Baroreceptors in aortic arch and carotid sinus detect BP changes → signal to medullary centres → adjust sympathetic/parasympathetic output → change HR and arteriolar resistance → normalise BP."],
+    ["What is the role of nitric oxide (NO) in blood flow? (HL)","Endothelial cells release NO → diffuses into smooth muscle → activates guanylyl cyclase → cGMP → smooth muscle relaxation → vasodilation. Key during exercise and in erectile function."],
+    ["How do the nervous and endocrine systems work together in the stress response?","Stress → hypothalamus → sympathetic NS → adrenal medulla → adrenaline (fast, seconds) AND → hypothalamus → CRH → pituitary → ACTH → adrenal cortex → cortisol (slow, hours). Both responses coordinate."],
+    ["Why must thermoregulation and circulation be coordinated? (HL)","Vasodilation for heat loss reduces blood pressure → must be compensated by ↑ HR and vasoconstriction elsewhere. During exercise heat must be dissipated while maintaining perfusion of working muscles — complex trade-off."]
+  ]
+},
+{
+  code:"C3.2",theme:"C",title:"Defence Against Disease",emoji:"🛡️",
+  col:"#0284c7",ov:"rgba(5,50,90,0.76)",
+  img:"https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=600&q=80",
+  desc:"Innate immunity, adaptive immunity, B and T lymphocytes, antibodies, vaccines, monoclonal antibodies",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🛡️ Innate (Non-specific) Defence</h3>
+<p><strong>Physical barriers:</strong> skin (keratin), mucus membranes (mucus + cilia), stomach acid (HCl, pH 2), lysozyme (tears, saliva).</p>
+<p><strong>Cellular innate response:</strong></p>
+<ul>
+<li>Pattern recognition receptors (PRRs, e.g. Toll-like receptors) on phagocytes recognise PAMPs (conserved microbial features: LPS, flagellin, dsRNA)</li>
+<li>Phagocytosis: neutrophils and macrophages engulf pathogens → lysosomal enzymes destroy them</li>
+<li>Natural killer (NK) cells: destroy infected/cancerous cells lacking MHC I</li>
+<li>Inflammation: mast cells/macrophages release histamine, cytokines → vasodilation, increased permeability → phagocytes recruited</li>
+<li>Complement system: cascade of plasma proteins → MAC (membrane attack complex) lyses bacteria, opsonisation, inflammation</li>
+<li>Interferon: infected cells release interferon → neighbouring cells increase antiviral defences</li>
+</ul>
+</div>
+<div class="ns"><h3>🔬 Adaptive (Specific) Immunity <span class="hl-tag">HL</span></h3>
+<p><strong>Clonal selection and expansion:</strong> antigen binds to unique receptor on specific B or T cell → activated → clonal proliferation → effector cells + memory cells.</p>
+<p><strong>B lymphocytes (humoral immunity):</strong> antigen → B cell (with T helper cell help) → plasma cells (secrete antibodies: 2000/sec) + memory B cells.</p>
+<p><strong>T lymphocytes (cell-mediated immunity):</strong></p>
+<ul>
+<li>T helper (CD4⁺): activated by MHC II on APCs → secretes cytokines (IL-2, IL-4) → activates B cells and cytotoxic T cells</li>
+<li>Cytotoxic T (CD8⁺): activated by MHC I on infected/cancer cells → releases perforin (pores) + granzymes (apoptosis)</li>
+<li>Regulatory T cells: suppress immune response, prevent autoimmunity</li>
+</ul>
+</div>
+<div class="ns"><h3>💉 Antibodies, Vaccines, and Monoclonal Antibodies <span class="hl-tag">HL</span></h3>
+<p><strong>Antibody structure:</strong> Y-shaped glycoprotein; 2 heavy + 2 light chains (disulfide bonds); variable regions (antigen-binding) specific per antibody; constant region (determines class: IgG, IgM, IgA, IgE).</p>
+<p><strong>Antibody functions:</strong> neutralisation, opsonisation (coating → phagocytosis), agglutination, complement activation.</p>
+<p><strong>Vaccine types:</strong> live-attenuated (MMR, yellow fever), inactivated (flu, polio IPV), subunit (hepatitis B, HPV), mRNA (COVID-19 Pfizer/Moderna), toxoid (tetanus, diphtheria).</p>
+<p><strong>Monoclonal antibodies (MAbs):</strong> hybridoma technology (B cell + myeloma cell). Applications: Herceptin (HER2⁺ breast cancer), Adalimumab (anti-TNF, rheumatoid arthritis), lateral flow tests, ELISA.</p>
+</div>`,
+  cards:[
+    ["What is the difference between innate and adaptive immunity?","Innate: immediate (hours), non-specific, no memory, recognises PAMPs. Adaptive: slow (days), specific, has immunological memory, recognises specific antigens via lymphocyte receptors."],
+    ["What are PAMPs and how are they recognised?","Pathogen-Associated Molecular Patterns: conserved microbial structures (LPS, flagellin, dsRNA) not present in host. Recognised by PRRs (Toll-like receptors) on innate immune cells."],
+    ["What is clonal selection and clonal expansion?","Antigen binds specific lymphocyte with complementary receptor → selected cell activates → divides repeatedly (clonal expansion) → army of identical effector cells + long-lived memory cells."],
+    ["What is the difference between humoral and cell-mediated immunity?","Humoral: B cells → plasma cells → antibodies → target extracellular pathogens. Cell-mediated: T cells (cytotoxic T cells) → destroy infected cells; T helper cells → coordinate both arms."],
+    ["What is the role of MHC I and MHC II in immunity? (HL)","MHC I (all nucleated cells): presents intracellular peptides → recognised by CD8⁺ cytotoxic T cells. MHC II (APCs only): presents extracellular peptides → recognised by CD4⁺ T helper cells."],
+    ["How do cytotoxic T cells kill target cells? (HL)","Recognise MHC I + viral/tumour peptide → release perforin (creates pores in membrane) + granzymes (proteases that enter via pores → activate caspases → apoptosis of target cell)."],
+    ["Describe the structure of an antibody","Y-shaped glycoprotein: 2 heavy + 2 light chains joined by disulfide bonds. Variable regions (tips of Y) = antigen-binding site (unique per antibody). Constant region = determines Ig class and effector function."],
+    ["How do antibodies protect against pathogens?","Neutralisation (block active sites/attachment), opsonisation (coat pathogen → phagocytes recognise Fc region → enhanced phagocytosis), agglutination (clumping), complement activation → lysis."],
+    ["What is the secondary immune response? Why is it faster and stronger?","Re-exposure to same antigen → memory B and T cells activated rapidly → large population → faster Ab production (days vs 1–2 weeks), higher titre, higher affinity antibodies. Basis of vaccination."],
+    ["What are the different types of vaccine? Give one example of each","Live-attenuated (MMR), inactivated (flu), subunit (HPV, hepatitis B), mRNA (COVID-19), toxoid (tetanus). All stimulate primary immune response → memory cells → protection without full disease."],
+    ["How are monoclonal antibodies produced? (HL)","Immunise mouse → harvest specific B cells → fuse with myeloma cells → hybridoma → screen clones for desired antibody → culture and harvest. Humanised by replacing mouse constant regions with human sequences."],
+    ["Give three medical applications of monoclonal antibodies (HL)","Cancer therapy (Herceptin/trastuzumab for HER2+ breast cancer); anti-inflammatory (Adalimumab/Humira, anti-TNF for RA); diagnostics (ELISA, lateral flow tests for COVID-19, pregnancy)."],
+    ["What is the complement system? (HL)","Cascade of ~30 plasma proteins. Activated by antibodies (classical pathway), PAMPs (lectin pathway), or spontaneously (alternative). Forms MAC → lyses bacteria; generates opsonins (C3b → phagocytosis); triggers inflammation."],
+    ["What is interferon? How does it protect against viruses?","Cytokines released by virus-infected cells → neighbouring cells upregulate antiviral defences (↓ protein synthesis, ↑ MHC I expression, activate NK cells) → limits viral spread before adaptive response."],
+    ["What is autoimmunity? Give two examples","Immune system attacks self-antigens — loss of self-tolerance. Examples: Type 1 diabetes (β-cell destruction), rheumatoid arthritis (joint synovium), MS (myelin), SLE (multiple organs)."],
+    ["What is active vs passive immunity?","Active: own immune system makes antibodies (infection or vaccination) → long-lasting, takes time to develop. Passive: antibodies received from outside (maternal IgG via placenta/milk, antitoxin injection) → immediate, short-lived."],
+    ["What is herd immunity and what threshold is required for measles?","When sufficient proportion of population is immune → transmission chain broken → even unvaccinated individuals protected. Measles R₀ ~15 → herd immunity threshold ~95%."],
+    ["Why does HIV cause immunodeficiency?","HIV infects and destroys CD4⁺ T helper cells → loss of coordinator of adaptive immunity → progressive immunodeficiency → susceptibility to opportunistic infections → AIDS when CD4⁺ < 200 cells/µL."],
+    ["What is the ELISA test? (HL)","Enzyme-Linked Immunosorbent Assay: uses antibodies to detect specific antigens (or antibodies) in a sample. Primary antibody binds antigen; secondary enzyme-linked antibody binds primary; substrate added → colour change proportional to antigen amount."],
+    ["How do anti-TNF monoclonal antibodies work in rheumatoid arthritis? (HL)","TNF-α is a pro-inflammatory cytokine. Adalimumab binds TNF-α → neutralises it → prevents binding to TNF receptor → reduces inflammation, joint destruction in RA and other inflammatory diseases."]
+  ]
+},
+{
+  code:"C4.1",theme:"C",title:"Populations and Communities",emoji:"🌍",
+  col:"#059669",ov:"rgba(5,75,40,0.76)",
+  img:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80",
+  desc:"Population growth, limiting factors, species interactions, succession, sampling methods",
+  hl:false,
+  notes:`
+<div class="ns"><h3>📊 Population Growth Models</h3>
+<p><strong>Exponential growth (J-curve):</strong> occurs when resources are unlimited; dN/dt = rN (r = intrinsic rate of increase, N = population size). Occurs in new habitats, invasive species, early colonisation.</p>
+<p><strong>Logistic growth (S-curve/sigmoidal):</strong> as population approaches carrying capacity (K), growth rate slows. dN/dt = rN[(K−N)/K]. At N = K/2, growth rate is maximum. Limiting factors resist population increase.</p>
+<p><strong>Density-dependent limiting factors:</strong> food, water, shelter, disease, predation, territorial behaviour, intraspecific competition — effect increases with population density.</p>
+<p><strong>Density-independent limiting factors:</strong> climatic events (drought, flood, frost), human disturbance — affect population regardless of density.</p>
+</div>
+<div class="ns"><h3>🔗 Species Interactions</h3>
+<table class="ntbl">
+<tr><th>Interaction</th><th>Species A</th><th>Species B</th><th>Example</th></tr>
+<tr><td>Predation</td><td>+</td><td>−</td><td>Wolves/deer; cheetah/gazelle</td></tr>
+<tr><td>Competition</td><td>−</td><td>−</td><td>Two grass species for nutrients</td></tr>
+<tr><td>Mutualism</td><td>+</td><td>+</td><td>Rhizobium/legumes; mycorrhizae/plants</td></tr>
+<tr><td>Commensalism</td><td>+</td><td>0</td><td>Barnacles on whale skin</td></tr>
+<tr><td>Parasitism</td><td>+</td><td>−</td><td>Plasmodium/humans; tapeworm/host</td></tr>
+<tr><td>Amensalism</td><td>0</td><td>−</td><td>Penicillium inhibits bacteria</td></tr>
+</table>
+<p><strong>Competitive Exclusion Principle:</strong> two species occupying exactly the same niche cannot coexist indefinitely — one will exclude the other. Leads to niche differentiation.</p>
+</div>
+<div class="ns"><h3>🌱 Ecological Succession</h3>
+<p><strong>Primary succession:</strong> colonisation of bare rock/newly exposed substrate (e.g. volcanic island, glacier retreat). Pioneer species (lichens, mosses) → soil development → shrubs → woodland → climax community. Takes centuries.</p>
+<p><strong>Secondary succession:</strong> recovery of disturbed habitat that retains soil (e.g. after fire, agriculture). Much faster than primary. Climax community re-established in decades.</p>
+<p><strong>Climax community:</strong> stable end-point for a given climate and region — maximum species diversity and biomass for that environment.</p>
+<div class="ib g"><div class="ib-lbl">Sampling methods</div><p>Quadrats (sessile organisms), transects (gradients/boundaries), mark-recapture Lincoln-Petersen: N = MC/R (M = first capture/mark, C = second total, R = recaptured marked). Assumptions: closed population, marks don't affect survival, random mixing.</p></div>
+</div>`,
+  cards:[
+    ["What is the difference between exponential and logistic population growth?","Exponential (J-curve): unlimited growth (dN/dt = rN). Logistic (S-curve): growth slows as population approaches carrying capacity K; dN/dt = rN[(K-N)/K]."],
+    ["What is the carrying capacity (K) of an environment?","The maximum population size that can be sustained indefinitely given available resources. The plateau of the logistic growth curve where birth rate equals death rate."],
+    ["What are density-dependent limiting factors? Give two examples","Factors whose effect increases with population density: food shortage, predation, disease, intraspecific competition, territorial behaviour. More impactful when population is dense."],
+    ["What is the Lincoln-Petersen mark-recapture formula?","N = (M × C) / R. M = number marked in first capture; C = total caught in second capture; R = number of marked individuals recaptured. Estimates population size of mobile animals."],
+    ["What are the assumptions of the mark-recapture method?","Closed population (no immigration/emigration), marks don't affect survival/behaviour/capture probability, marks don't fall off, random mixing between captures."],
+    ["Define the competitive exclusion principle","Two species with identical ecological niches cannot coexist indefinitely — one will out-compete and drive local extinction of the other. Leads to niche partitioning over evolutionary time."],
+    ["What is mutualism? Give two biological examples","Both species benefit (+/+). Examples: Rhizobium bacteria in legume root nodules (bacteria fix N₂, plant provides sugars); mycorrhizal fungi + plant roots (fungi increase SA for mineral absorption)."],
+    ["What is the difference between primary and secondary succession?","Primary: starts on bare substrate with no soil (e.g. lava flow, bare rock). Secondary: disturbed habitat retains soil (e.g. after fire or farming). Secondary is faster — soil and seed bank already present."],
+    ["How do pioneer species modify the environment?","Lichens/mosses secrete acids that weather rock → release minerals; die and decompose → add organic matter → soil formation → allows colonisation by more complex species → facilitates succession."],
+    ["What is a climax community?","The stable final stage of succession for a given climate — maximum species diversity and biomass. Maintained unless disturbed. Example: temperate deciduous forest in Britain; tropical rainforest in equatorial regions."],
+    ["What is predator-prey cycling?","As prey increases → predator increases (more food) → prey decreases (over-predation) → predator decreases (starvation) → prey recovers → cycle repeats. Example: Canadian lynx/snowshoe hare."],
+    ["What is the difference between a fundamental and realised niche?","Fundamental niche: full range of conditions under which species could survive (without competitors/predators). Realised niche: actual niche occupied when competition and predation are present — usually smaller."],
+    ["What are quadrats used for in ecology?","Estimating abundance and distribution of sessile/slow-moving organisms (plants, barnacles). Random placement → calculate mean density → estimate total population. Size depends on organism scale."],
+    ["What is intraspecific vs interspecific competition?","Intraspecific: competition between individuals of the same species (stronger — more similar resource needs). Interspecific: competition between different species. Intraspecific tends to have greater regulatory effect."],
+    ["How do keystone species affect community structure?","Keystone species have a disproportionately large effect on the ecosystem relative to their biomass. Removal causes trophic cascade — e.g. sea otters control sea urchins → protect kelp forests."],
+    ["What is the trophic cascade and give an example?","Indirect effects when a predator controls prey population → prey's food source recovers. Removal of wolves in Yellowstone → elk overgrazing → river erosion → habitat degradation (trophic cascade reversed when wolves reintroduced)."],
+    ["What is a transect used for? What two types are there?","Measures changes in communities along an environmental gradient. Belt transect: quadrats placed at intervals along line. Line transect: record species touching the line. Used at habitat boundaries."],
+    ["What is the effect of introduced species on native communities?","Invasive species lack natural predators/competitors → rapid population growth → out-compete native species → displacement or extinction. Example: grey squirrel out-competing red squirrel in UK."],
+    ["What is niche partitioning?","When competing species divide up resources (food, space, time of activity) → reduces competition → allows coexistence. Example: Darwin's finches with different beak sizes eat different seed sizes."],
+    ["How can human activities disrupt population dynamics?","Overhunting (reduces population below sustainable level), habitat fragmentation (isolates populations → genetic drift, reduced carrying capacity), pollution (kills non-target organisms), climate change (shifts ranges)."]
+  ]
+},
+{
+  code:"C4.2",theme:"C",title:"Transfers of Energy and Matter",emoji:"♻️",
+  col:"#0f766e",ov:"rgba(8,60,55,0.76)",
+  img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80",
+  desc:"Energy flow, trophic levels, nutrient cycles, carbon cycle, nitrogen cycle, decomposition",
+  hl:false,
+  notes:`
+<div class="ns"><h3>⚡ Energy Flow Through Ecosystems</h3>
+<p>Energy enters ecosystems as sunlight (photosynthesis) or chemical energy (chemosynthesis). Energy flows through trophic levels: Producer → Primary consumer → Secondary consumer → Tertiary consumer.</p>
+<p><strong>~10% efficiency rule:</strong> only ~10% of energy at one trophic level passes to the next — rest lost as: heat (respiration), undigested material (faeces/egestion), movement energy. This limits food chains to ~4–5 trophic levels.</p>
+<p><strong>Gross Primary Productivity (GPP):</strong> total energy fixed by photosynthesis. <strong>Net Primary Productivity (NPP):</strong> NPP = GPP − plant respiration. NPP = energy available to primary consumers.</p>
+<p><strong>Energy pyramids</strong> always have widest base at producers. Biomass pyramids usually upright (can be inverted in marine ecosystems with fast phytoplankton turnover). Numbers pyramids can be inverted (one oak tree → millions of insects).</p>
+</div>
+<div class="ns"><h3>♻️ Carbon Cycle</h3>
+<ul>
+<li><strong>Photosynthesis:</strong> CO₂ removed from atmosphere → incorporated into organic molecules (primary production)</li>
+<li><strong>Respiration:</strong> all organisms release CO₂ (aerobic respiration, decomposition)</li>
+<li><strong>Combustion:</strong> burning fossil fuels and biomass → CO₂ released (carbon sink → source)</li>
+<li><strong>Decomposition:</strong> saprotrophs (bacteria/fungi) break down dead organic matter → CO₂ + minerals released</li>
+<li><strong>Carbon sinks:</strong> oceans (dissolve CO₂ → HCO₃⁻), peat bogs, living biomass (especially forests)</li>
+<li><strong>Long-term carbon sequestration:</strong> fossil fuels (compressed marine/plant organic matter), limestone (shells → calcium carbonate)</li>
+</ul>
+</div>
+<div class="ns"><h3>🌿 Nitrogen Cycle</h3>
+<table class="ntbl">
+<tr><th>Process</th><th>Organisms</th><th>Reaction</th></tr>
+<tr><td>Nitrogen fixation</td><td>Rhizobium (root nodules), Azotobacter (free-living), Cyanobacteria</td><td>N₂ → NH₃/NH₄⁺</td></tr>
+<tr><td>Nitrification (step 1)</td><td>Nitrosomonas</td><td>NH₄⁺ → NO₂⁻</td></tr>
+<tr><td>Nitrification (step 2)</td><td>Nitrobacter</td><td>NO₂⁻ → NO₃⁻</td></tr>
+<tr><td>Assimilation</td><td>Plants (active transport)</td><td>NO₃⁻ → amino acids/proteins</td></tr>
+<tr><td>Ammonification</td><td>Decomposers (bacteria/fungi)</td><td>Organic N → NH₄⁺</td></tr>
+<tr><td>Denitrification</td><td>Pseudomonas (anaerobic)</td><td>NO₃⁻ → N₂</td></tr>
+</table>
+<div class="ib g"><div class="ib-lbl">Key point</div><p>Denitrification is enhanced in waterlogged soils (anaerobic conditions) — this is why well-drained soils retain more nitrogen for plant use. Eutrophication caused by excess N and P — algal bloom, deoxygenation, aquatic deaths.</p></div>
+</div>`,
+  cards:[
+    ["What is the 10% energy transfer rule?","Only ~10% of energy at one trophic level is available to the next. The other ~90% is lost as metabolic heat (respiration), movement, and undigested material."],
+    ["What is the difference between GPP and NPP?","GPP (Gross Primary Productivity) = total energy fixed by photosynthesis. NPP (Net Primary Productivity) = GPP − plant respiration. NPP = energy available to primary consumers."],
+    ["Why are energy pyramids always upright?","Energy always decreases at each trophic level (10% transfer rule) → producer level always has greatest energy → widest at base. Cannot be inverted unlike number/biomass pyramids."],
+    ["What are the four key processes of the nitrogen cycle?","1) Nitrogen fixation (N₂ → NH₄⁺). 2) Nitrification (NH₄⁺ → NO₂⁻ → NO₃⁻). 3) Assimilation (NO₃⁻ → organic N). 4) Denitrification (NO₃⁻ → N₂). 5) Ammonification (organic N → NH₄⁺)."],
+    ["What organisms carry out nitrogen fixation? Where?","Rhizobium (mutualistic, in legume root nodules), Azotobacter (free-living in soil), Cyanobacteria (aquatic). All convert N₂ → NH₃ using nitrogenase enzyme (requires anaerobic conditions and ATP)."],
+    ["What is denitrification? Under what conditions does it occur?","Denitrifying bacteria (Pseudomonas) convert NO₃⁻ → N₂ using nitrate as terminal electron acceptor. Occurs under anaerobic conditions (waterlogged soils) — returns nitrogen to atmosphere."],
+    ["What are carbon sinks? Give three examples","Reservoirs that absorb more carbon than they release: oceans (dissolved CO₂ → HCO₃⁻), living forests (photosynthesis), peat bogs/soil organic matter, limestone rock (CaCO₃ from shells)."],
+    ["How does burning fossil fuels affect the carbon cycle?","Returns geologically-stored carbon (formed over millions of years) to atmosphere as CO₂ on human timescales → ↑ atmospheric CO₂ → enhances greenhouse effect → global warming."],
+    ["What is eutrophication and how does it affect aquatic ecosystems?","Excess nutrients (N and P from fertilisers/sewage) → algal bloom → blocks light → aquatic plants die → aerobic bacteria decompose dead matter → O₂ depleted → hypoxic conditions → fish and invertebrates die."],
+    ["What is the role of decomposers in nutrient cycling?","Saprotrophic bacteria and fungi secrete exoenzymes → extracellular digestion of dead organic matter → absorbed → inorganic nutrients (NO₃⁻, PO₄³⁻, SO₄²⁻) returned to soil for plant uptake."],
+    ["What is bioaccumulation (biomagnification)?","Persistent toxins (DDT, mercury, PCBs) not metabolised → stored in fat → concentration increases at each trophic level. Top predators accumulate highest concentrations → reproductive failure, neurological damage."],
+    ["How are phosphorus and nitrogen cycles different?","Nitrogen has atmospheric reservoir (N₂ = 78% of air) + microbial fixation. Phosphorus has no atmospheric form → cycles only through rock weathering, soil, organisms, and sedimentation → more easily limiting."],
+    ["What is the role of mycorrhizal fungi in nutrient cycling?","Mutualistic fungi on plant roots: extend reach of root system → mine soil for phosphorus (and some minerals) → transfer to plant in exchange for photosynthate (sugars). Essential in nutrient-poor soils."],
+    ["What limits the number of trophic levels in a food chain?","Energy loss at each level (~90%) → not enough energy to support additional levels beyond 4–5 trophic levels. Top predators need vast areas to obtain sufficient energy."],
+    ["How does deforestation affect the carbon cycle?","Trees store large quantities of carbon in biomass. Deforestation: removes carbon sink; burning/decomposition releases stored CO₂ → net increase in atmospheric CO₂ → contributes to climate change."],
+    ["What is the role of the oceans in the carbon cycle?","Absorb ~25% of anthropogenic CO₂ emissions. CO₂ dissolves → carbonic acid → HCO₃⁻ → CaCO₃ (shells/coral). Ocean acidification (↓ pH) threatens marine organisms with CaCO₃ shells/skeletons."],
+    ["How do nitrifying bacteria support plant growth?","Convert NH₄⁺ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter). Nitrate (NO₃⁻) is the preferred nitrogen source for most plants (taken up by active transport) → used to make amino acids, proteins, nucleic acids."],
+    ["What is the difference between a detritivore and a decomposer?","Detritivore (earthworms, millipedes): ingests dead organic matter → physically breaks it down → increases SA. Decomposer (bacteria, fungi): external enzyme digestion of dead matter → mineralisation of nutrients."],
+    ["How is carbon transferred from the atmosphere to living organisms?","Photosynthesis: CO₂ + H₂O → glucose + O₂. Carbon enters food chains as producers are eaten. Respiration returns carbon as CO₂. Dead organisms decomposed → CO₂ or long-term geological storage."],
+    ["Why is the nitrogen cycle dependent on microorganisms?","Plants cannot use N₂ directly — need fixed nitrogen (NO₃⁻ or NH₄⁺). Only certain bacteria and cyanobacteria have nitrogenase to fix N₂. Nitrifying bacteria convert NH₄⁺ → NO₃⁻. Denitrifiers return N₂ to air."]
+  ]
+},
+/* ══════════════════════════════════════════════
+   THEME D — Continuity and Change
+══════════════════════════════════════════════ */
+{
+  code:"D1.1",theme:"D",title:"DNA Replication",emoji:"🔁",
+  col:"#2563eb",ov:"rgba(18,40,110,0.76)",
+  img:"https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600&q=80",
+  desc:"Semi-conservative replication, enzymes, leading and lagging strands, errors and repair",
+  hl:false,
+  notes:`
+<div class="ns"><h3>🔁 Semi-Conservative Replication</h3>
+<p>Each new DNA molecule contains one original (parental) strand and one newly synthesised strand. Proven by the <strong>Meselson-Stahl experiment</strong> (1958): E. coli grown in ¹⁵N medium (heavy DNA) → transferred to ¹⁴N medium → after one generation, all DNA had intermediate density (one ¹⁵N + one ¹⁴N strand); after two generations, half intermediate, half light → proves semi-conservative not conservative or dispersive.</p>
+</div>
+<div class="ns"><h3>🔧 Enzymes of DNA Replication</h3>
+<table class="ntbl">
+<tr><th>Enzyme</th><th>Function</th></tr>
+<tr><td>Helicase</td><td>Unwinds and separates parental strands at replication fork — breaks H-bonds between base pairs</td></tr>
+<tr><td>Topoisomerase</td><td>Relieves supercoiling/torsional stress ahead of helicase</td></tr>
+<tr><td>Primase</td><td>Synthesises short RNA primer (5'→3') — provides 3'-OH for DNA polymerase III to extend</td></tr>
+<tr><td>DNA polymerase III</td><td>Adds deoxyribonucleotides to 3'-OH end (synthesises 5'→3' only); proofreads (3'→5' exonuclease)</td></tr>
+<tr><td>DNA polymerase I</td><td>Removes RNA primers; fills gaps with DNA</td></tr>
+<tr><td>DNA ligase</td><td>Seals nicks between Okazaki fragments (phosphodiester bonds) on lagging strand</td></tr>
+<tr><td>SSBPs</td><td>Single-strand binding proteins — stabilise separated strands, prevent re-annealing</td></tr>
+</table>
+</div>
+<div class="ns"><h3>🔄 Leading and Lagging Strands</h3>
+<p>DNA polymerase can only synthesise in the <strong>5'→3' direction</strong>, reading template 3'→5'.</p>
+<ul>
+<li><strong>Leading strand:</strong> template runs 3'→5' in direction of fork movement → synthesised continuously towards the fork</li>
+<li><strong>Lagging strand:</strong> template runs 5'→3' in direction of fork movement → synthesised discontinuously as <strong>Okazaki fragments</strong> (~1000–2000 nt in prokaryotes; ~100–200 nt in eukaryotes) away from fork → fragments sealed by ligase</li>
+</ul>
+<p><strong>Replication errors:</strong> polymerase III has proofreading activity (error rate ~1 in 10⁹) → post-replication mismatch repair systems further reduce errors. Mutations can cause cancer if repair fails.</p>
+</div>`,
+  cards:[
+    ["What is semi-conservative replication? How was it proven?","Each new DNA molecule has one parental + one new strand. Proven by Meselson-Stahl (1958): E.coli grown in ¹⁵N then transferred to ¹⁴N medium → density gradient centrifugation showed hybrid then light DNA."],
+    ["What is the role of helicase in DNA replication?","Unwinds the double helix at the replication fork by breaking hydrogen bonds between base pairs — creates two single-stranded template strands for polymerase."],
+    ["Why is a primer needed for DNA replication?","DNA polymerase III cannot initiate a new chain — it can only extend an existing 3'-OH end. Primase synthesises a short RNA primer providing the 3'-OH needed to begin DNA synthesis."],
+    ["Why can DNA polymerase only synthesise in the 5'→3' direction?","It adds nucleotides to the 3'-OH group of the growing chain. The active site can only catalyse phosphodiester bond formation in this orientation — no known polymerase works 3'→5'."],
+    ["What is the leading strand?","The strand synthesised continuously in the same direction as the replication fork movement. Template is read 3'→5'; DNA is made 5'→3' toward the fork. Only one primer needed."],
+    ["What are Okazaki fragments? Why are they produced?","Short DNA fragments (~100–2000 nt) synthesised in the 5'→3' direction AWAY from the replication fork on the lagging strand — necessary because synthesis cannot go 3'→5'. Ligase joins them."],
+    ["What is the role of DNA ligase?","Seals the nick between adjacent Okazaki fragments on the lagging strand — forms phosphodiester bonds between the 3'-OH of one fragment and 5'-phosphate of the next. Also used in DNA repair."],
+    ["What does DNA polymerase I do?","Removes RNA primers (5'→3' exonuclease activity) and fills the resulting gap with DNA. Then ligase seals the remaining nick."],
+    ["What is topoisomerase and why is it needed?","Relieves torsional stress (positive supercoiling) ahead of the replication fork as helicase unwinds DNA — prevents DNA tangling and overwinding that would stop replication. Inhibited by fluoroquinolone antibiotics."],
+    ["What are single-strand binding proteins (SSBPs)?","Proteins that bind single-stranded DNA at the replication fork — prevent the strands from re-annealing and protect single-stranded DNA from nuclease digestion until polymerase can act."],
+    ["What is the error rate of DNA replication and how is it achieved?","~1 error per 10⁹ nucleotides. Achieved by: base selection (Watson-Crick geometry), proofreading exonuclease activity of Pol III (removes mismatched bases), and post-replication mismatch repair."],
+    ["What is the proofreading activity of DNA polymerase III? (HL)","3'→5' exonuclease activity — if a wrong nucleotide is incorporated, the polymerase detects distorted geometry, pauses, excises the incorrect nucleotide, then resynthesises correctly."],
+    ["What is the origin of replication?","The specific sequence where replication begins. Prokaryotes have one origin (oriC). Eukaryotes have multiple origins per chromosome → enables replication of large genomes in reasonable time."],
+    ["How does the structure of DNA facilitate accurate replication?","Complementary base pairing (A-T, G-C) ensures accurate template reading. Double helix unwinds progressively. Two antiparallel strands provide two templates. Proofreading corrects errors."],
+    ["What happens to histones during DNA replication?","Histones are displaced ahead of the replication fork → new histones are added to both daughter molecules. Histone chaperone proteins assist assembly of new nucleosomes on both strands."],
+    ["Why do eukaryotes have multiple origins of replication?","Eukaryotic chromosomes are very large — with only one origin, replication would take too long. Multiple origins (~30,000 per human cell) allow simultaneous bidirectional replication → complete in ~8 hours."],
+    ["What is a replication bubble/fork?","Replication fork: the Y-shaped region where DNA is being unwound and replicated. Bubble: two forks moving in opposite directions from one origin. In eukaryotes, many bubbles form simultaneously."],
+    ["How do telomeres relate to DNA replication?","Linear eukaryotic chromosomes lose sequence at ends (5' end cannot be fully replicated — no room for primer at extreme end). Telomerase extends telomeres using RNA template in stem cells and cancer cells."],
+    ["What is telomerase and why is it important?","Reverse transcriptase enzyme that extends chromosome ends (telomeres) using its own RNA template. Active in stem cells and cancer cells. Normal somatic cells lack telomerase → telomeres shorten with age → cellular senescence."],
+    ["What are the consequences of DNA replication errors?","Point mutations (substitution, insertion, deletion) in daughter cells. If in tumour suppressor genes or proto-oncogenes → cancer. Repair mechanisms (mismatch repair, nucleotide excision repair) minimise errors."]
+  ]
+},
+{
+  code:"D1.2",theme:"D",title:"Protein Synthesis",emoji:"🏭",
+  col:"#0e7490",ov:"rgba(8,55,70,0.76)",
+  img:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600&q=80",
+  desc:"Transcription, mRNA processing, translation, the genetic code, post-translational modification",
+  hl:false,
+  notes:`
+<div class="ns"><h3>📝 Transcription</h3>
+<p>DNA → mRNA in the nucleus. RNA polymerase binds to <strong>promoter</strong> (TATA box ~30 bp upstream), unwinds DNA, reads <strong>template strand</strong> (antisense, 3'→5'), synthesises mRNA 5'→3'. At terminator → RNA polymerase detaches.</p>
+<p><strong>Coding strand (sense strand) = same sequence as mRNA</strong> (with T replaced by U). Template strand = complementary to mRNA.</p>
+<p>In eukaryotes, transcription factors bind promoter first → recruit RNA polymerase II. Enhancers (thousands of bp away) also regulate transcription.</p>
+</div>
+<div class="ns"><h3>✂️ mRNA Processing (Eukaryotes)</h3>
+<ul>
+<li><strong>5' cap:</strong> 7-methylguanosine cap added → protects mRNA from degradation; aids ribosome recognition</li>
+<li><strong>Poly-A tail:</strong> 50–250 adenine nucleotides added to 3' end → protects from degradation; aids export and translation</li>
+<li><strong>Splicing:</strong> spliceosome (snRNA + proteins) removes introns (non-coding) → exons joined → mature mRNA</li>
+<li><strong>Alternative splicing:</strong> different combinations of exons can be joined → one gene → multiple protein isoforms. Human ~20,000 genes → >100,000 proteins</li>
+</ul>
+</div>
+<div class="ns"><h3>🏭 Translation</h3>
+<p>mRNA → polypeptide at ribosome. The genetic code: <strong>triplet, non-overlapping, degenerate (redundant), universal</strong>. 64 codons: 61 code for 20 amino acids; 3 are stop codons (UAA, UAG, UGA); AUG = start (Met).</p>
+<p><strong>Stages:</strong></p>
+<ul>
+<li><strong>Initiation:</strong> small subunit + mRNA; start codon AUG; initiator Met-tRNA in P site; large subunit joins</li>
+<li><strong>Elongation:</strong> aminoacyl-tRNA enters A site (codon-anticodon pairing); peptide bond formed by peptidyl transferase (rRNA ribozyme); ribosome translocates 3' by one codon; empty tRNA exits E site</li>
+<li><strong>Termination:</strong> stop codon in A site; release factor binds; polypeptide released</li>
+</ul>
+<p><strong>Post-translational modification:</strong> folding (chaperones), glycosylation (ER/Golgi), phosphorylation, proteolytic cleavage (e.g. proinsulin → insulin), disulfide bonds, subcellular targeting.</p>
+</div>`,
+  cards:[
+    ["What is the template strand? How does it relate to mRNA?","Template (antisense) strand: read 3'→5' by RNA polymerase → mRNA is complementary (and antiparallel) to it. mRNA has same sequence as coding (sense) strand but with U replacing T."],
+    ["What is the promoter in transcription?","DNA sequence upstream of a gene where transcription factors and RNA polymerase bind to initiate transcription. TATA box (TATAAA) is ~30 bp upstream of transcription start site in eukaryotes."],
+    ["What mRNA processing steps occur in eukaryotes?","1) 5' 7-methylguanosine cap added. 2) Poly-A tail (~200 A's) added to 3' end. 3) Introns removed by spliceosome; exons joined → mature mRNA. All steps in nucleus before mRNA exported."],
+    ["What is alternative splicing? Why is it significant?","Different exon combinations joined from one pre-mRNA → multiple protein isoforms. Allows ~20,000 human genes to produce >100,000 different proteins. Example: tropomyosin gene produces 18+ isoforms."],
+    ["Describe the genetic code: what does degenerate mean?","Multiple codons can code for the same amino acid. Example: 6 codons for leucine (UUA, UUG, CUU, CUC, CUA, CUG). 'Wobble' position: third base of codon most variable → redundancy protects against silent mutations."],
+    ["What are the three stages of translation?","Initiation: ribosome assembles at AUG start codon with Met-tRNA in P site. Elongation: aminoacyl-tRNAs enter A site, peptide bond formed, ribosome translocates. Termination: stop codon, release factor, polypeptide released."],
+    ["What is peptidyl transferase and what type of molecule is it?","Enzyme that forms peptide bonds between amino acids in the A and P sites of the ribosome. It is the 23S rRNA (large subunit) — a ribozyme (RNA with catalytic activity). Supports RNA World hypothesis."],
+    ["What are the A, P and E sites of the ribosome?","A (Aminoacyl) site: incoming charged tRNA binds. P (Peptidyl) site: tRNA carrying growing polypeptide. E (Exit) site: empty tRNA leaves ribosome. Ribosome translocates one codon at a time (3' direction)."],
+    ["How does aminoacyl-tRNA synthetase ensure translational accuracy?","Each of the 20 aminoacyl-tRNA synthetases specifically recognises one amino acid AND its cognate tRNA → covalently attaches correct amino acid to tRNA (charging). This is the key fidelity step in translation."],
+    ["What is a polysome (polyribosome)?","Multiple ribosomes simultaneously translating the same mRNA molecule → increases rate of protein production. One mRNA can be translated by 10–100 ribosomes at once."],
+    ["What post-translational modifications can proteins undergo?","Folding (chaperones prevent misfolding), glycosylation (N-linked in ER; O-linked in Golgi), phosphorylation (kinases → activation/deactivation), proteolytic cleavage (e.g. proinsulin → insulin), disulfide bond formation."],
+    ["Where do secreted proteins go after synthesis?","Ribosomes on rough ER → translated into ER lumen → vesicles → Golgi (modification, sorting) → secretory vesicles → exocytosis. Signal sequence on N-terminus directs to ER."],
+    ["What is the wobble hypothesis? (HL)","The third base of the codon (3' position) and corresponding first base of anticodon (5' position) can form non-Watson-Crick base pairs → one tRNA can recognise multiple codons (synonymous codons). Reduces number of tRNAs needed."],
+    ["What does 'universal' mean for the genetic code? Are there exceptions?","Virtually all organisms use the same codon assignments — evidence of common ancestry. Exceptions: some mitochondria and ciliates use slightly different code (e.g. UGA = tryptophan in some mitochondria rather than stop)."],
+    ["What is the signal recognition particle (SRP)? (HL)","Protein-RNA complex that recognises the N-terminal signal sequence on nascent polypeptides → pauses translation → guides ribosome to ER membrane → translation resumes with protein threaded into ER lumen."],
+    ["How does rifampicin inhibit protein synthesis?","Rifampicin specifically inhibits bacterial RNA polymerase (binds β subunit) → blocks mRNA synthesis → no protein synthesis → antibacterial. Does not affect eukaryotic RNA polymerase II → selective toxicity."],
+    ["What is the difference between constitutive and regulated genes?","Constitutive (housekeeping) genes: expressed at constant level in all cells (e.g. glycolytic enzymes, structural proteins). Regulated genes: expressed only in specific cells or conditions (e.g. lactase only when lactose present)."],
+    ["What is the start codon? What is the first amino acid?","AUG is the universal start codon in eukaryotes. It codes for methionine (Met) as the first amino acid. In prokaryotes, a modified form (N-formyl-methionine) is used."],
+    ["What is the stop codon? What recognises it?","UAA, UAG, or UGA are stop codons. No tRNA has a complementary anticodon. Instead, release factors (eRF1, eRF3 in eukaryotes) bind the A site → hydrolyse peptidyl-tRNA bond → polypeptide released."],
+    ["What is the significance of the 5' cap and poly-A tail?","Both protect mRNA from exonuclease degradation. 5' cap also recognised by initiation factors for ribosome recruitment. Poly-A tail aids export from nucleus and increases mRNA stability (longer tail = longer mRNA half-life)."]
+  ]
+},
+{
+  code:"D1.3",theme:"D",title:"Mutations and Gene Editing",emoji:"✂️",
+  col:"#9333ea",ov:"rgba(65,15,110,0.76)",
+  img:"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80",
+  desc:"Types of mutation, mutagenic agents, DNA repair, CRISPR-Cas9, genetic engineering",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🔬 Types of Mutation</h3>
+<p>A <strong>mutation</strong> is a heritable change in the nucleotide sequence of DNA.</p>
+<table class="ntbl">
+<tr><th>Mutation type</th><th>Description</th><th>Effect on protein</th></tr>
+<tr><td>Silent (synonymous)</td><td>Base change → same amino acid (degeneracy)</td><td>No change</td></tr>
+<tr><td>Missense</td><td>Base change → different amino acid</td><td>Altered protein (may affect function)</td></tr>
+<tr><td>Nonsense</td><td>Base change → stop codon</td><td>Truncated, usually non-functional protein</td></tr>
+<tr><td>Frameshift (insertion/deletion)</td><td>1 or 2 bases added/removed → reading frame shifted</td><td>Completely altered protein downstream</td></tr>
+<tr><td>Splice site mutation</td><td>Affects splice sites → intron retained or exon skipped</td><td>Aberrant protein</td></tr>
+<tr><td>Chromosomal mutations</td><td>Deletion, duplication, inversion, translocation of whole segments</td><td>Multiple gene changes</td></tr>
+</table>
+</div>
+<div class="ns"><h3>☢️ Mutagenic Agents and DNA Repair</h3>
+<p><strong>Mutagens:</strong> UV radiation (forms thymine dimers), X-rays/γ-rays (double-strand breaks), chemical mutagens (alkylating agents: EMS; intercalating agents: acridine orange → frameshifts; base analogues).</p>
+<p><strong>DNA repair systems:</strong></p>
+<ul>
+<li><strong>Nucleotide excision repair (NER):</strong> removes bulky lesions (thymine dimers) — recognition → excision of ~30 nt segment → resynthesis → ligation. Defective in xeroderma pigmentosum</li>
+<li><strong>Mismatch repair (MMR):</strong> corrects post-replication errors not caught by proofreading. HNPCC (Lynch syndrome) caused by MMR defects</li>
+<li><strong>Base excision repair (BER):</strong> removes single damaged bases (e.g. deaminated cytosine)</li>
+</ul>
+</div>
+<div class="ns"><h3>✂️ CRISPR-Cas9 Gene Editing <span class="hl-tag">HL</span></h3>
+<p><strong>Mechanism:</strong> Guide RNA (gRNA, 20 nt) is designed to be complementary to target DNA sequence. Cas9 nuclease binds gRNA → scans DNA → finds complementary sequence + PAM sequence (NGG) → makes <strong>double-strand break</strong> (DSB).</p>
+<p><strong>DNA repair after DSB:</strong></p>
+<ul>
+<li><strong>NHEJ (Non-homologous end joining):</strong> error-prone → small insertions/deletions (indels) → frameshift → gene <strong>knockout</strong></li>
+<li><strong>HDR (Homology-directed repair):</strong> donor template provided → precise gene <strong>correction/insertion</strong></li>
+</ul>
+<p><strong>Applications:</strong> sickle cell disease (edit haematopoietic stem cells → restore normal Hb production), cystic fibrosis, cancer immunotherapy (CAR-T cell engineering), disease-resistant crops, gene drives (population-level control of malaria mosquitoes).</p>
+<div class="ib o"><div class="ib-lbl">Ethical considerations</div><p>Germline editing → affects all future generations (irreversible); off-target effects; consent impossible; inequality of access; eugenics concerns; ecological risks of gene drives. Somatic editing generally considered more acceptable.</p></div>
+</div>`,
+  cards:[
+    ["What is a silent mutation? Why does it have no effect?","Base substitution that changes a codon to a synonymous codon coding for the same amino acid — due to degeneracy of the genetic code (especially third 'wobble' base). No change in protein."],
+    ["What is a frameshift mutation? Why is it usually more damaging than a substitution?","Insertion or deletion of 1 or 2 bases → shifts reading frame → all codons downstream are wrong → completely different amino acid sequence → almost certainly non-functional protein."],
+    ["What is a nonsense mutation?","Base substitution that changes a codon to a stop codon (UAA, UAG, UGA) → premature termination → truncated protein → usually non-functional. Example: nonsense mutation in CFTR gene causes cystic fibrosis."],
+    ["What do UV rays do to DNA? How is this repaired?","UV radiation causes thymine dimers (covalent bonds between adjacent thymine bases on same strand) → distorts DNA → blocks replication/transcription. Repaired by nucleotide excision repair (NER)."],
+    ["What is xeroderma pigmentosum? (HL)","Autosomal recessive disease caused by defective nucleotide excision repair (NER) — cannot repair UV-induced thymine dimers → extreme sensitivity to sunlight, very high skin cancer risk."],
+    ["How does CRISPR-Cas9 work mechanistically? (HL)","Guide RNA (gRNA, 20 nt) designed complementary to target sequence. Cas9 binds gRNA → scans DNA → binds complementary sequence + PAM (NGG) → Cas9 makes double-strand break at target."],
+    ["What is the difference between NHEJ and HDR after a CRISPR cut? (HL)","NHEJ: error-prone repair → small indels → frameshift → gene knockout. HDR: precise repair using donor DNA template → exact sequence change/insertion. HDR requires template and is less frequent."],
+    ["What is a gene drive? Why is it ethically contentious? (HL)","CRISPR-based system that copies itself into both homologous chromosomes → spreads through a wild population at super-Mendelian rates. Could eliminate malaria mosquitoes but irreversible, ecological risks unknown."],
+    ["Give two therapeutic applications of CRISPR-Cas9 (HL)","1) Sickle cell disease: edit haematopoietic stem cells to restore foetal haemoglobin production (HbF). 2) Cancer immunotherapy: engineer CAR-T cells or remove PD-1 checkpoint inhibitor."],
+    ["What is a chromosomal translocation? Give an example","Segment of one chromosome breaks off and joins another. Example: Philadelphia chromosome (BCR-ABL fusion, t(9;22)) → constitutively active tyrosine kinase → chronic myeloid leukaemia (CML)."],
+    ["What is mismatch repair (MMR)? What happens if it is defective? (HL)","MMR corrects post-replication base mismatches not caught by proofreading. Defective MMR → Lynch syndrome (hereditary non-polyposis colorectal cancer, HNPCC) → very high colon/endometrial cancer risk."],
+    ["What is an intercalating agent? How does it cause mutations?","Chemical (e.g. acridine orange, ethidium bromide) that inserts between base pairs → causes polymerase to skip or add a base → frameshift mutations. Used as mutagens in research."],
+    ["What is the PAM sequence in CRISPR? Why is it important? (HL)","Protospacer Adjacent Motif (NGG for SpCas9) — short DNA sequence that Cas9 requires to bind and cut adjacent target sequence. Determines which sequences can be targeted. Different Cas9 variants recognise different PAMs."],
+    ["What is base excision repair (BER)?","Corrects single damaged or wrong bases: DNA glycosylase recognises damaged base → removes it → AP endonuclease → fills gap → ligase seals. Corrects deaminated cytosine (→ uracil), oxidised guanine (8-oxoG)."],
+    ["How can mutations contribute to cancer?","Mutations in: proto-oncogenes (→ oncogenes, promote uncontrolled growth), tumour suppressors (p53, Rb → cannot stop cell cycle), mismatch repair genes → accumulation of mutations → cancer development."],
+    ["What is a gain-of-function vs loss-of-function mutation?","Gain-of-function: mutation causes protein to be more active or expressed inappropriately (e.g. Ras oncogene always active). Loss-of-function: protein loses activity (e.g. p53 tumour suppressor inactivated)."],
+    ["What is the relationship between mutagen exposure and cancer?","Mutagens increase the rate of DNA mutations → higher chance of hitting cancer driver genes. Examples: UV → skin cancer, tobacco carcinogens → lung cancer, asbestos → mesothelioma."],
+    ["What is genome editing vs gene therapy? (HL)","Genome editing: directly alter the genomic DNA sequence (CRISPR, base editing, prime editing). Gene therapy: introduce functional copy of gene (viral or non-viral vector) without necessarily altering existing sequence."],
+    ["How do restriction enzymes work? Why are they used in genetic engineering?","Restriction endonucleases recognise specific palindromic sequences → cut both strands → blunt or staggered (sticky) ends. Sticky ends can hybridise with complementary ends → allows insertion of foreign DNA into vector."],
+    ["What is base editing? How does it differ from standard CRISPR? (HL)","Next-generation gene editing: catalytically dead Cas9 (dCas9) fused to a deaminase enzyme → chemically converts one base to another (e.g. C→T or A→G) WITHOUT making a double-strand break → fewer off-target effects."]
+  ]
+},
+{
+  code:"D2.1",theme:"D",title:"Cell and Nuclear Division",emoji:"🔀",
+  col:"#dc2626",ov:"rgba(100,10,10,0.76)",
+  img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&q=80",
+  desc:"Cell cycle, mitosis stages, meiosis I and II, crossing over, non-disjunction, cancer",
+  hl:false,
+  notes:`
+<div class="ns"><h3>🔄 The Cell Cycle</h3>
+<p>Interphase: <strong>G1</strong> (growth, protein synthesis) → <strong>S phase</strong> (DNA replication) → <strong>G2</strong> (growth, organelle duplication, repair). Mitosis (M phase) → Cytokinesis.</p>
+<p><strong>Cell cycle checkpoints:</strong> G1/S (Start): checks cell size, nutrients, growth factors, DNA integrity. G2/M: checks DNA replication completion, DNA damage. Spindle checkpoint (Metaphase): all chromosomes attached to spindle.</p>
+<p>Cyclins and CDKs (cyclin-dependent kinases): cyclins accumulate then are rapidly degraded → drive transitions. Tumour suppressors (p53, Rb) and proto-oncogenes regulate checkpoints. Failure → cancer.</p>
+</div>
+<div class="ns"><h3>🔬 Mitosis</h3>
+<table class="ntbl">
+<tr><th>Stage</th><th>Key events</th></tr>
+<tr><td><strong>Prophase</strong></td><td>Chromosomes condense; spindle forms from centrioles; nuclear envelope breaks down; chromosomes visible as 2 sister chromatids joined at centromere</td></tr>
+<tr><td><strong>Metaphase</strong></td><td>Chromosomes align at metaphase plate; spindle fibres attach to kinetochores on centromeres</td></tr>
+<tr><td><strong>Anaphase</strong></td><td>Centromeres split; sister chromatids pulled to opposite poles by shortening spindle fibres (motor proteins — kinesin/dynein)</td></tr>
+<tr><td><strong>Telophase</strong></td><td>Chromosomes reach poles; nuclear envelope reforms; chromosomes decondense</td></tr>
+<tr><td><strong>Cytokinesis</strong></td><td>Animals: cleavage furrow (actin ring). Plants: cell plate (Golgi vesicles). Result: 2 identical diploid cells</td></tr>
+</table>
+</div>
+<div class="ns"><h3>🧬 Meiosis</h3>
+<p>Two divisions → 4 haploid cells from one diploid cell. Sources of variation: crossing over, independent assortment (2²³ ≈ 8 million combinations in humans), random fertilisation.</p>
+<p><strong>Meiosis I</strong> (reductive): homologous pairs separate. <strong>Prophase I</strong>: synapsis → bivalents form → crossing over at <strong>chiasmata</strong> (physical exchange between non-sister chromatids). <strong>Metaphase I</strong>: bivalents align (independent assortment). <strong>Anaphase I</strong>: homologous chromosomes separated (not centromeres). <strong>Meiosis II</strong>: sister chromatids separated (like mitosis). Result: 4 haploid cells.</p>
+<p><strong>Non-disjunction:</strong> failure of chromosomes/chromatids to separate → aneuploid gametes → trisomy 21 (Down syndrome, extra chr21), Turner syndrome (45,X), Klinefelter syndrome (47,XXY).</p>
+</div>`,
+  cards:[
+    ["What are the three phases of interphase?","G1: cell growth, protein synthesis. S phase: DNA replication (chromosomes duplicated into sister chromatids). G2: further growth, organelle duplication, DNA damage check, preparation for mitosis."],
+    ["What are cyclins and CDKs? How do they control the cell cycle?","Cyclins: regulatory proteins that accumulate and are rapidly degraded. CDKs: kinases activated by cyclins → phosphorylate target proteins → drive cell cycle transitions. Different cyclin-CDK complexes control each checkpoint."],
+    ["What happens at the spindle assembly checkpoint?","All kinetochores must be attached to spindle fibres from opposite poles (bi-orientation). Any unattached kinetochore signals the mitotic checkpoint complex → inhibits APC/C → prevents premature anaphase."],
+    ["What is the role of p53 tumour suppressor?","Detects DNA damage → activates genes for DNA repair or apoptosis; halts cell cycle at G1 checkpoint. Mutated in ~50% of human cancers. Called 'guardian of the genome'."],
+    ["What happens during Prophase I of meiosis that does NOT occur in mitosis?","Synapsis: homologous chromosomes pair up to form bivalents (tetrads). Crossing over occurs at chiasmata between non-sister chromatids. Synaptonemal complex forms. These events are unique to meiosis I."],
+    ["What is independent assortment and when does it occur?","Random orientation of bivalents at metaphase I plate → maternal and paternal chromosomes distributed randomly to daughter cells. In humans, 2²³ ≈ 8 million different chromosome combinations possible."],
+    ["What is a chiasma? What is its significance?","Physical X-shaped point where crossing over occurs between homologous chromosomes in Prophase I. Crossing over exchanges DNA segments between homologs → new allele combinations → genetic variation."],
+    ["What is non-disjunction? Give three examples of resulting conditions","Failure of homologs (MI) or sister chromatids (MII/mitosis) to separate. Examples: Trisomy 21/Down syndrome (extra chr 21); Turner syndrome (45,X, one X missing); Klinefelter syndrome (47,XXY)."],
+    ["What are the key differences between mitosis and meiosis?","Mitosis: 1 division, 2 identical diploid cells, no crossing over. Meiosis: 2 divisions, 4 haploid non-identical cells, crossing over, synapsis. Meiosis generates genetic variation."],
+    ["How does cytokinesis differ between animal and plant cells?","Animal: actin-myosin ring contracts → cleavage furrow pinches cytoplasm. Plant: cell plate forms from Golgi vesicles at midline → new cell wall grows between daughter cells (cannot pinch — rigid wall)."],
+    ["What is apoptosis? How is it triggered by the cell cycle?","Programmed cell death — controlled sequence of caspase activation → cell shrinks, DNA fragments, phagocytosed. Triggered by: p53 detecting irreparable DNA damage, developmental signals, withdrawal of survival factors."],
+    ["What is the difference between diploid and haploid?","Diploid (2n): has two complete sets of chromosomes (one from each parent). Human somatic cells = 46 (2n=46). Haploid (n): one complete set. Human gametes = 23 (n=23). Meiosis produces haploid cells."],
+    ["What is the role of the kinetochore?","Protein complex assembled at the centromere of each sister chromatid. Spindle microtubules attach to kinetochores → provide force for chromosome movement during anaphase. Each chromosome has two kinetochores."],
+    ["How does cancer develop in relation to cell cycle regulation?","Accumulation of mutations in: oncogenes (promote growth), tumour suppressors (p53, Rb, BRCA — normally restrain growth), DNA repair genes, and apoptosis genes → multi-step carcinogenesis → uncontrolled proliferation."],
+    ["What is the difference between Meiosis I and Meiosis II?","Meiosis I: reductive division — homologous chromosome pairs separated (no centromere splitting) → 2 cells each with 2n chromosomes (sister chromatids still joined). Meiosis II: sister chromatids separated (like mitosis) → 4 haploid cells."],
+    ["What is the synaptonemal complex?","Protein scaffold that holds homologous chromosomes in close proximity during Prophase I → facilitates crossing over at multiple sites. Assembles during synapsis; disassembles during Anaphase I."],
+    ["Why must crossing over occur between non-sister chromatids?","Sister chromatids are genetically identical (copied from same DNA) — crossing over between them creates no new genetic combinations. Crossing over must be between one chromatid from each homolog to generate recombinant chromosomes."],
+    ["What is polyploidy? How can it cause speciation?","Having more than two complete chromosome sets. Allopolyploidy: hybridisation between two species + chromosome doubling → new fertile species (reproductively isolated from both parents). Example: wheat (hexaploid, 6n=42)."],
+    ["What experimental evidence shows that spindle fibres pull chromosomes?","Micromanipulation experiments: laser cutting spindle fibre on one side → chromosome moves to opposite pole. Fluorescent tubulin shows microtubule shortening during anaphase. Kinetochore depolymerises microtubules as chromosome is reeled in."],
+    ["What is endoreplication/endoreduplication?","DNA replication without cell division → cells become polyploid. Occurs normally in certain cell types (mammalian liver cells, insect salivary gland). Used in agriculture to produce seedless triploid watermelons."]
+  ]
+},
+{
+  code:"D2.2",theme:"D",title:"Gene Expression",emoji:"🎛️",
+  col:"#7c3aed",ov:"rgba(55,10,100,0.76)",
+  img:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",
+  desc:"Transcription factors, epigenetics, chromatin remodelling, X-inactivation, stem cell differentiation",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🎛️ Regulation of Transcription</h3>
+<p>All cells of an organism have the same genome but differ because of differential gene expression — only certain genes are active in each cell type.</p>
+<p><strong>Transcription factors (TFs):</strong> proteins that bind to specific DNA sequences (promoters, enhancers, silencers) → recruit or block RNA polymerase. Activators → increase transcription. Repressors → decrease transcription.</p>
+<p><strong>Enhancers:</strong> regulatory sequences that can be thousands of bp from the gene → DNA loops to bring enhancer near promoter. Tissue-specific → explain why same gene is expressed in some tissues but not others.</p>
+</div>
+<div class="ns"><h3>🧬 Epigenetics <span class="hl-tag">HL</span></h3>
+<p>Heritable changes in gene expression WITHOUT changes to DNA nucleotide sequence. Two main mechanisms:</p>
+<ul>
+<li><strong>DNA methylation:</strong> methyl groups (–CH₃) added to cytosine (5-methylcytosine) at CpG sites in promoters → condensed chromatin (heterochromatin) → gene silencing. Associated with X-inactivation, genomic imprinting, and cancer (hypermethylation silences tumour suppressor genes)</li>
+<li><strong>Histone modification:</strong> acetylation of lysine residues (HAT adds –COCH₃) → neutralises positive charge → DNA-histone interaction weakened → open chromatin (euchromatin) → increased transcription. Deacetylation (HDAC) → condensed chromatin → silencing. Histone methylation: can activate or repress depending on position</li>
+</ul>
+<div class="ib o"><div class="ib-lbl">HL — Environmental epigenetics</div><p>Environmental factors (diet, stress, pollutants, exercise) can alter epigenetic marks → change gene expression → potentially heritable. Dutch Hunger Winter (1944): children of starved mothers showed persistent changes in IGF2 methylation decades later. Suggests environment can directly influence phenotype of offspring.</p></div>
+</div>
+<div class="ns"><h3>🧫 X-Inactivation and Stem Cells <span class="hl-tag">HL</span></h3>
+<p><strong>X-inactivation (Lyon hypothesis):</strong> in female mammals, one X chromosome randomly inactivated in each somatic cell in early embryo → Barr body (condensed X). All daughter cells maintain same inactivated X → somatic cell mosaicism. Example: tortoiseshell cat coat colour.</p>
+<p><strong>Stem cells:</strong> undifferentiated cells with capacity for self-renewal and differentiation. Pluripotent (embryonic stem cells) → can become any of ~200 cell types. Multipotent (adult stem cells, e.g. haematopoietic) → limited range.</p>
+<p><strong>Differentiation:</strong> irreversible commitment to a cell type through progressive changes in gene expression patterns → maintained by epigenetic modifications → stable cell identity. iPS cells (Yamanaka 2006): somatic cells reprogrammed to pluripotency by four transcription factors (Oct4, Sox2, Klf4, c-Myc).</p>
+</div>`,
+  cards:[
+    ["What is the difference between a constitutive and inducible gene?","Constitutive: always expressed at constant level (housekeeping genes). Inducible: expressed only under certain conditions (e.g. lac operon expressed only when lactose present, glucose absent)."],
+    ["What is a transcription factor? Give an example of how they regulate gene expression (HL)","Protein that binds specific DNA sequences near genes → recruits or blocks RNA polymerase. Example: steroid hormone receptor binds HRE → activates transcription. p53 activates DNA repair genes."],
+    ["What is an enhancer? How can it act at great distances from the gene? (HL)","Regulatory DNA sequence that increases transcription — can be thousands of bp from gene. DNA loops (chromatin loops) bring enhancer close to promoter → enhancer-bound activator interacts with transcription complex."],
+    ["What is epigenetics? Give two mechanisms (HL)","Heritable changes in gene expression without changing DNA sequence. Mechanisms: 1) DNA methylation (C→5-methylC at CpG) → gene silencing. 2) Histone modification (acetylation → active; deacetylation → silent)."],
+    ["How does DNA methylation silence genes? (HL)","Methyl groups added to cytosine at CpG islands in promoters → methyl-CpG binding proteins recruited → condensed chromatin (heterochromatin) → transcription factors cannot bind → gene silenced."],
+    ["How does histone acetylation activate gene expression? (HL)","HATs (histone acetyltransferases) add –COCH₃ to lysine residues → neutralises + charge → weaker DNA-histone interaction → chromatin opens (euchromatin) → transcription factors and RNA polymerase can access DNA."],
+    ["What is X-inactivation? What is a Barr body? (HL)","Random inactivation of one X chromosome in each female somatic cell in early embryo (Lyon hypothesis). Inactivated X = Barr body (condensed, transcriptionally silent). All daughter cells maintain same inactivated X."],
+    ["What is somatic mosaicism? Give an example (HL)","Different somatic cells in same individual have different genomes/epigenomes. X-inactivation example: tortoiseshell cat — patches of orange (Xb inactivated) and black (XB inactivated) coat colour from cells derived from different progenitors."],
+    ["What are induced pluripotent stem cells (iPSCs)? (HL)","Adult somatic cells (e.g. skin fibroblasts) reprogrammed to pluripotency by introducing four transcription factors (Oct4, Sox2, Klf4, c-Myc) — Yamanaka 2006 Nobel Prize. Can differentiate into any cell type. Avoids embryo use."],
+    ["What is the significance of the Dutch Hunger Winter for epigenetics? (HL)","Children of mothers who starved during Dutch famine (1944-45) had altered methylation of IGF2 gene decades later → smaller body size, metabolic differences → evidence that environmental stress can cause heritable epigenetic changes."],
+    ["What is chromatin remodelling? (HL)","ATP-dependent complexes (SWI/SNF family) physically move or restructure nucleosomes → expose or hide DNA sequences → regulate access of transcription machinery to gene regulatory regions."],
+    ["What are the differences between embryonic and adult stem cells?","Embryonic SC: pluripotent (can become any of ~200 cell types); derived from inner cell mass. Adult SC: multipotent (limited range); found in specific niches (bone marrow, gut, skin). Adult SC replenish specific tissues."],
+    ["What is genomic imprinting? (HL)","Epigenetic phenomenon where one allele is silenced depending on parent of origin → some genes expressed only from maternal or paternal chromosome. Established by DNA methylation. Example: IGF2 (paternal expressed; maternal silenced)."],
+    ["How do cancer cells exploit epigenetic mechanisms? (HL)","Hypermethylation of tumour suppressor gene promoters → silences them (similar effect to mutation but no sequence change). HDAC overexpression → condensed chromatin → silencing of growth-suppressing genes. Reversible → therapeutic target (DNMT inhibitors, HDAC inhibitors)."],
+    ["What is the lac operon? How is it regulated?","Prokaryotic gene regulatory system: promoter + operator + structural genes (lacZ, lacY, lacA). Repressor binds operator (no lactose → off). Allolactose (lactose metabolite) binds repressor → releases from operator → transcription. CRP-cAMP also required (catabolite repression)."],
+    ["What is RNAi (RNA interference)? (HL)","Post-transcriptional gene silencing: short double-stranded RNA → Dicer cleaves → siRNA (~21 nt) loaded into RISC → siRNA guides RISC to complementary mRNA → mRNA cleaved or translation blocked. Endogenous miRNA regulates gene expression in development."],
+    ["What is position effect variegation? (HL)","When a gene is moved near heterochromatin (e.g. by chromosomal inversion/translocation), it becomes variably silenced → mosaic phenotype (patches of expression and silencing). Shows that chromatin state can spread and silence nearby genes."],
+    ["How does cell differentiation occur during development? (HL)","Gradient of signalling molecules (morphogens) → cells in different positions experience different concentrations → activate different TFs → different genes expressed → different cell identities. Maintained by epigenetic memory (methylation, histone modification)."],
+    ["What is the operon model? How does it apply to eukaryotes? (HL)","Operon: prokaryotic polycistronic gene unit (promoter + operator + multiple structural genes). In eukaryotes, genes are individually transcribed — but analogous regulation exists via TFs binding to cis-regulatory elements (promoters, enhancers, silencers)."],
+    ["What ethical issues surround stem cell research and therapy?","Embryo destruction (ESC derivation), reproductive cloning risks, commercialisation of human tissues, access equity, genetic enhancement vs treatment boundary, unknown long-term effects of iPSC therapies."]
+  ]
+},
+{
+  code:"D3.1",theme:"D",title:"Reproduction",emoji:"🤰",
+  col:"#ec4899",ov:"rgba(100,15,65,0.76)",
+  img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=600&q=80",
+  desc:"Gametogenesis, fertilisation, early development, placenta, hormonal control, IVF",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🧬 Gametogenesis</h3>
+<p><strong>Spermatogenesis:</strong> spermatogonia (2n) → primary spermatocyte → (Meiosis I) → secondary spermatocyte → (Meiosis II) → 4 spermatids → differentiation → spermatozoa. In seminiferous tubules; Sertoli cells (support), Leydig cells (testosterone).</p>
+<p><strong>Oogenesis:</strong> oogonia (2n) → primary oocyte (arrested Prophase I from fetal life to puberty) → ovulation → secondary oocyte (arrested Metaphase II) → fertilisation → meiosis II completes → ovum + 2nd polar body. Unequal cytokinesis → polar bodies. ~400 ovulations in lifetime from ~2 million primary oocytes.</p>
+</div>
+<div class="ns"><h3>📅 Menstrual Cycle and Hormonal Control</h3>
+<p>Four hormones: FSH and LH (anterior pituitary); Oestrogen and Progesterone (ovary).</p>
+<ul>
+<li><strong>Days 1–5:</strong> Menstruation — progesterone/oestrogen fall → lining shed</li>
+<li><strong>Days 6–13:</strong> Follicular phase — FSH → follicle development → oestrogen↑ → uterine lining rebuilds</li>
+<li><strong>Day 14:</strong> Oestrogen surge → LH surge (positive feedback) → ovulation</li>
+<li><strong>Days 15–28:</strong> Luteal phase — corpus luteum → progesterone↑ → maintains lining. No fertilisation → corpus luteum degenerates → P4 falls → menstruation</li>
+</ul>
+</div>
+<div class="ns"><h3>🤰 Fertilisation, Implantation and Pregnancy <span class="hl-tag">HL</span></h3>
+<p><strong>Fertilisation</strong> in oviduct: acrosome reaction → zona pellucida penetrated → cortical reaction (prevents polyspermy) → secondary oocyte completes meiosis II → zygote.</p>
+<p><strong>Early development:</strong> cleavage (mitosis) → morula → blastocyst (inner cell mass + trophoblast) → implantation in endometrium (day ~6–7). Trophoblast → placenta.</p>
+<p><strong>Placenta:</strong> maternal and foetal blood in close proximity (NOT mixed). Exchange of: O₂, glucose, amino acids, antibodies (IgG) → foetus; CO₂, urea, hormones → mother. Produces HCG, then progesterone and oestrogen.</p>
+<p><strong>HCG:</strong> maintains corpus luteum → maintains progesterone → prevents menstruation. Detected in urine by day ~10 → basis of pregnancy tests.</p>
+</div>`,
+  cards:[
+    ["At what meiotic stage is the primary oocyte arrested? When is it released?","Prophase I — from fetal development until puberty. Released as secondary oocyte (arrested Metaphase II) at ovulation. Meiosis II only completed if fertilisation occurs."],
+    ["What is the difference between oogenesis and spermatogenesis in terms of products?","Spermatogenesis: 4 functional spermatozoa from each primary spermatocyte. Oogenesis: 1 ovum + 3 polar bodies (unequal cytokinesis — cytoplasm concentrated in one cell for nutrient stores)."],
+    ["What triggers the LH surge?","High oestrogen concentration (positive feedback) → hypothalamus releases GnRH → anterior pituitary releases large amount of LH → LH surge → ovulation from dominant follicle (~day 14)."],
+    ["What is the corpus luteum? What does it produce?","Ruptured follicle after ovulation → corpus luteum (yellow body). Secretes progesterone and oestrogen → maintains thick vascular endometrium → prepares for implantation."],
+    ["What happens to the corpus luteum if fertilisation does NOT occur?","Degenerates after ~14 days → progesterone and oestrogen fall → endometrium not maintained → menstruation begins → FSH rises → new follicle begins development."],
+    ["What is HCG? Why is it important?","Human chorionic gonadotropin: secreted by trophoblast after implantation → prevents corpus luteum degeneration → maintains progesterone → prevents menstruation. Detected in pregnancy tests (appears in urine by ~day 10 after fertilisation)."],
+    ["What is the acrosome reaction?","When sperm contacts zona pellucida: acrosome releases hydrolytic enzymes (acrosin, hyaluronidase) → digest zona pellucida → sperm can reach and fuse with egg plasma membrane."],
+    ["What is the cortical reaction and why is it important?","After sperm-egg fusion: cortical granules beneath egg membrane release enzymes into zona pellucida → harden/crosslink it (zona reaction) → prevents additional sperm from fertilising (polyspermy block)."],
+    ["What does the trophoblast become?","Outer layer of blastocyst. Implants into endometrium → forms placenta and chorion. Produces HCG initially. Later the syncytiotrophoblast has direct contact with maternal blood."],
+    ["What are the three germ layers and what structures does each form?","Ectoderm: nervous system, skin, sense organs. Mesoderm: muscle, skeleton, heart, kidneys, gonads, blood. Endoderm: gut epithelium, liver, pancreas, lungs, thyroid."],
+    ["How does the placenta function?","Exchanges O₂, glucose, amino acids, IgG antibodies (to foetus) and CO₂, urea (from foetus) — by diffusion and active transport. Maternal and foetal blood do NOT mix. Also produces hormones after week 10 (progesterone, oestrogen, HCG)."],
+    ["What is passive immunity in newborns?","IgG antibodies cross placenta from mother to foetus during pregnancy. Also secretory IgA in breast milk. Protects newborn until their own adaptive immunity develops (~3–6 months for active immunity to mature)."],
+    ["What is IVF and what hormonal stimulation is used? (HL)","In vitro fertilisation: controlled ovarian hyperstimulation (FSH + LH injections → multiple follicles) → transvaginal egg retrieval → insemination/ICSI → culture (2–5 days) → embryo transfer (1–2 blastocysts)."],
+    ["What is ICSI? (HL)","Intracytoplasmic sperm injection: single sperm injected directly into egg cytoplasm. Used for male factor infertility (very low sperm count, motility issues). Bypasses natural sperm selection."],
+    ["What is preimplantation genetic diagnosis (PGD)? (HL)","Biopsy of 1–2 cells from IVF blastocyst → genetic testing (PCR, whole genome sequencing) → transfer only unaffected embryos. Used for: monogenic diseases (CF, Huntington's), chromosomal abnormalities, sex selection (medical indications)."],
+    ["What triggers parturition (labour)?","Fall in progesterone + rise in oestrogen → uterus becomes sensitive to oxytocin → oxytocin (posterior pituitary) → uterine contractions → cervix dilates → more oxytocin released (positive feedback) → delivery."],
+    ["What roles does progesterone play in pregnancy?","Maintains uterine lining; inhibits myometrial contractions (prevents premature labour); promotes cervical mucus plug; inhibits FSH/LH (prevents new follicles); produced by corpus luteum then placenta."],
+    ["What is amniocentesis? (HL)","Prenatal diagnostic test: amniotic fluid sampled at 15–20 weeks → foetal cells cultured → karyotype analysis (chromosomal abnormalities) or genetic testing. ~0.5% miscarriage risk. Can detect trisomy 21, sex chromosome aneuploidy."],
+    ["What ethical issues surround IVF? (HL)","Moral status of surplus embryos, PGD for sex/enhancement selection, saviour siblings (HLA matching), reproductive tourism, success rate vs emotional/financial cost, multiple pregnancy risks, exploitation of egg donors."],
+    ["What is the amniotic sac and what is its function?","Fluid-filled membrane surrounding foetus. Amniotic fluid: cushions foetus from physical shocks, maintains constant temperature, allows foetal movement/swallowing practice, contributes to lung development."]
+  ]
+},
+{
+  code:"D3.2",theme:"D",title:"Inheritance",emoji:"🎲",
+  col:"#1d4ed8",ov:"rgba(18,35,110,0.76)",
+  img:"https://images.unsplash.com/photo-1518152006812-edab29b069ac?w=600&q=80",
+  desc:"Mendelian genetics, dihybrid crosses, linkage, sex-linkage, codominance, chi-squared test",
+  hl:true,
+  notes:`
+<div class="ns"><h3>📚 Genetic Terminology</h3>
+<table class="ntbl">
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Locus</td><td>Position of a gene on a chromosome</td></tr>
+<tr><td>Allele</td><td>Alternative version of a gene at a locus</td></tr>
+<tr><td>Dominant</td><td>Expressed when one copy present</td></tr>
+<tr><td>Recessive</td><td>Expressed only when homozygous</td></tr>
+<tr><td>Codominant</td><td>Both alleles expressed in heterozygote</td></tr>
+<tr><td>Incomplete dominance</td><td>Heterozygote shows intermediate phenotype</td></tr>
+<tr><td>Epistasis</td><td>One gene masks expression of another gene</td></tr>
+<tr><td>Linkage</td><td>Genes on the same chromosome — tend to be inherited together</td></tr>
+</table>
+</div>
+<div class="ns"><h3>📊 Crosses and Ratios</h3>
+<p><strong>Monohybrid:</strong> Aa × Aa → 3:1 (dominant:recessive). Test cross (Aa × aa) → 1:1.</p>
+<p><strong>Dihybrid:</strong> AaBb × AaBb → 9:3:3:1 (assumes independent assortment — genes on different chromosomes). Linked genes deviate from this ratio.</p>
+<p><strong>Epistasis examples:</strong> Labrador coat colour (9:3:4, recessive epistasis — ee masks B locus). ABO blood groups: multiple allelism — I^A and I^B codominant; i recessive. Bombay phenotype: hh masks ABO genes.</p>
+</div>
+<div class="ns"><h3>χ² Chi-Squared Test <span class="hl-tag">HL</span></h3>
+<p>χ² = Σ[(O − E)² / E]. Tests whether deviation from expected ratio is due to chance.</p>
+<p>Degrees of freedom (df) = number of phenotypic classes − 1. Look up critical value at p = 0.05 (95% confidence). If χ² < critical value → fail to reject null hypothesis (deviation likely due to chance). If χ² > critical value → reject null hypothesis (deviation is significant — not expected ratio).</p>
+<div class="ib o"><div class="ib-lbl">HL — Recombination frequency</div><p>Linked genes: recombination frequency = (recombinant offspring / total) × 100%. 1% = 1 centimorgan (cM). Genes > 50 cM apart act as if unlinked. Used to construct genetic maps. Recombination occurs via crossing over in meiosis.</p></div>
+</div>`,
+  cards:[
+    ["What are the expected phenotypic ratios from AaBb × AaBb (assuming independent assortment)?","9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb → 9:3:3:1. This requires that the two genes are on different chromosomes (unlinked)."],
+    ["What is codominance? Give a specific example","Both alleles are fully expressed in the heterozygote — e.g. ABO blood group AB (genotype I^A I^B): both A and B antigens present on red blood cells. Neither allele is dominant over the other."],
+    ["What is incomplete dominance? How does it differ from codominance?","Heterozygote shows intermediate phenotype (blend) — e.g. red (RR) × white (rr) = pink (Rr). In codominance, both phenotypes are distinct simultaneously; in incomplete dominance, a new intermediate phenotype is produced."],
+    ["What is epistasis? What ratio does recessive epistasis produce?","One gene masks the expression of another gene. Recessive epistasis: aa genotype masks B locus → 9:3:4 ratio instead of 9:3:3:1. Example: Labrador coat colour (ee = yellow, masks B locus)."],
+    ["How do you calculate chi-squared? (HL)","χ² = Σ[(O − E)² / E]. O = observed number; E = expected number (from predicted ratio). Sum over all phenotypic classes. Compare to critical value at p=0.05 for appropriate degrees of freedom."],
+    ["What does it mean when χ² > critical value at p=0.05? (HL)","Reject the null hypothesis — the deviation between observed and expected ratios is statistically significant and unlikely to be due to chance alone. The inheritance pattern differs from what was predicted."],
+    ["What is recombination frequency? How does it relate to gene distance? (HL)","Recombination frequency = (recombinant offspring / total offspring) × 100%. 1% recombination = 1 centimorgan (cM). Genes further apart on chromosome → more crossovers → higher recombination frequency (up to 50% = unlinked)."],
+    ["What is a test cross? What does it reveal?","Cross between individual of unknown genotype (with dominant phenotype) and homozygous recessive. If offspring: 1:1 dominant:recessive → unknown was Aa. If all dominant phenotype → unknown was AA."],
+    ["How do you identify X-linked recessive inheritance in a pedigree?","More affected males than females; carrier females (X^N X^n) unaffected; trait skips generations; affected father CANNOT pass the allele to sons (sons get Y from father). All daughters of affected father are carriers."],
+    ["What are the three alleles of the ABO blood group? Which are codominant?","I^A, I^B (codominant with each other), and i (recessive to both). Four blood group phenotypes: A (I^A I^A or I^A i), B (I^B I^B or I^B i), AB (I^A I^B), O (ii)."],
+    ["What is the Hardy-Weinberg equation and what are its conditions? (HL)","p² + 2pq + q² = 1; p + q = 1. Conditions: large population, no mutation, no selection, random mating, no gene flow. Deviation = evolution is occurring."],
+    ["What is sex-linked inheritance? Why are males more often affected?","X-linked genes: males (XY) are hemizygous for X-linked genes — any recessive allele on X will be expressed (no second copy to mask it). Females need two copies of recessive allele to be affected."],
+    ["What is the expected ratio from crossing two heterozygous parents for an autosomal dominant trait?","3:1 (dominant phenotype : recessive phenotype). Expected genotype ratio: 1 AA : 2 Aa : 1 aa."],
+    ["What is polygenic inheritance? How does it affect the phenotypic distribution?","Multiple genes (each with small additive effect) contribute to one trait → continuous variation → normal distribution (bell curve) in population. Examples: height, skin colour, intelligence."],
+    ["What is the expected ratio from a dihybrid test cross (AaBb × aabb)?","1 AaBb : 1 Aabb : 1 aaBb : 1 aabb → 1:1:1:1 ratio — four phenotypic classes in equal proportions (if genes are unlinked)."],
+    ["If two genes are completely linked (no crossing over), what offspring are produced from AaBb × aaBb?","Only parental combinations: AaBb and aaBb in 1:1 ratio — no recombinants produced. Complete linkage → genes act as if one gene unit."],
+    ["What is pleiotropy? Give an example","Single gene affects multiple phenotypic traits. Example: sickle cell allele (Hb^S) → anaemia, reduced malaria susceptibility, kidney problems, stroke risk, bone pain — one allele, many effects."],
+    ["How does Huntington's disease demonstrate autosomal dominant inheritance?","Caused by single expanded CAG repeat allele — dominant (one copy sufficient for disease). Affected parent (Hh) × normal (hh) → 1:1 ratio affected:unaffected. No skipping of generations."],
+    ["What is penetrance and expressivity?","Penetrance: proportion of individuals with a genotype who actually show the phenotype. Expressivity: degree to which the phenotype is expressed. Both can vary → explains why same genotype doesn't always give same phenotype."],
+    ["What is the Bombay phenotype? How does it relate to ABO blood groups?","Rare recessive genotype (hh) — H antigen not produced → I^A and I^B genes cannot add antigens → phenotypically blood group O regardless of ABO genotype. Example of recessive epistasis: hh masks I^A and I^B alleles."]
+  ]
+},
+{
+  code:"D3.3",theme:"D",title:"Homeostasis",emoji:"⚖️",
+  col:"#b45309",ov:"rgba(85,42,5,0.76)",
+  img:"https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=600&q=80",
+  desc:"Negative feedback, blood glucose regulation, thermoregulation, osmoregulation, kidney nephron",
+  hl:false,
+  notes:`
+<div class="ns"><h3>⚖️ Homeostasis — Principles</h3>
+<div class="kt"><div class="term">Homeostasis</div><div class="def">The maintenance of a constant internal environment within physiological limits, despite changes in external conditions — ensures optimum conditions for enzyme activity and cell function.</div></div>
+<p>Negative feedback loop components: <strong>receptor (sensor)</strong> → detects deviation → <strong>control centre (integrator)</strong> → compares to set point → sends corrective signal → <strong>effector</strong> → response counteracts deviation → return to set point.</p>
+<p><strong>Positive feedback</strong> amplifies change (e.g. blood clotting, oxytocin during childbirth, LH surge) — not homeostatic but important in physiology.</p>
+</div>
+<div class="ns"><h3>🍬 Blood Glucose Regulation</h3>
+<p>Set point: ~5 mmol/L (~90 mg/dL). After meal → ↑ glucose → β-cells of islets of Langerhans → <strong>insulin</strong> secreted → promotes: glycogenesis (liver/muscle), cellular glucose uptake (GLUT4 insertion in muscle/fat), glycolysis → glucose falls.</p>
+<p>After exercise/fasting → ↓ glucose → α-cells → <strong>glucagon</strong> secreted → promotes: glycogenolysis (glycogen → glucose), gluconeogenesis (amino acids + glycerol → glucose) in liver → glucose rises.</p>
+<p><strong>Type 1 diabetes:</strong> autoimmune destruction of β-cells → no insulin. <strong>Type 2:</strong> insulin resistance (GLUT4 receptors or signalling pathway defective) → high glucose despite insulin. HbA1c measures average blood glucose over 3 months.</p>
+</div>
+<div class="ns"><h3>💧 Osmoregulation — Kidney Nephron</h3>
+<p>Key processes: <strong>ultrafiltration</strong> (Bowman's capsule/glomerulus → water, glucose, amino acids, urea, ions filtered by pressure) → <strong>selective reabsorption</strong> (PCT: glucose and amino acids by active transport; Na⁺; ~70% water. Loop of Henle: creates concentration gradient in medulla. DCT: fine-tuning Na⁺/K⁺. Collecting duct: water reabsorption controlled by ADH).</p>
+<p><strong>ADH:</strong> hypothalamus detects high blood osmolarity (osmoreceptors) → posterior pituitary releases ADH → aquaporin-2 channels inserted in collecting duct → more water reabsorbed → concentrated urine (small volume).</p>
+<p><strong>RAAS:</strong> low blood pressure → kidneys release renin → angiotensin I → ACE → angiotensin II → aldosterone (adrenal cortex) → Na⁺ reabsorption in DCT → water follows → blood pressure rises.</p>
+</div>`,
+  cards:[
+    ["Define homeostasis and give three examples of regulated variables","Maintenance of constant internal environment. Examples: blood glucose (~5 mmol/L), body temperature (37°C), blood osmolarity (~290 mOsm/L), blood pH (7.35–7.45), O₂/CO₂ levels."],
+    ["What are the components of a negative feedback loop?","Receptor (detects deviation from set point) → Afferent pathway → Control centre (compares to set point, initiates response) → Efferent pathway → Effector (counteracts deviation) → return to set point."],
+    ["What cells produce insulin and glucagon? In which organ?","β-cells (insulin) and α-cells (glucagon) in the islets of Langerhans in the pancreas. δ-cells produce somatostatin (inhibits both)."],
+    ["How does insulin lower blood glucose?","Binds insulin receptor (tyrosine kinase) on liver, muscle, adipose → promotes: glycogenesis (glucose → glycogen), GLUT4 insertion (↑ glucose uptake into muscle/fat), glycolysis → ATP + fat storage."],
+    ["How does glucagon raise blood glucose?","Binds GPCR on liver → cAMP → PKA → activates glycogen phosphorylase (glycogenolysis) + inhibits glycogen synthase + promotes gluconeogenesis (amino acids, glycerol → glucose) → glucose released into blood."],
+    ["What is Type 1 diabetes? How is it treated?","Autoimmune destruction of pancreatic β-cells → no insulin produced → hyperglycaemia. Treated with exogenous insulin (injections or insulin pump), blood glucose monitoring, dietary management."],
+    ["What is Type 2 diabetes? What are its risk factors?","Cells become resistant to insulin (GLUT4/signalling defects) → inadequate glucose uptake despite normal/elevated insulin. Risk factors: obesity, physical inactivity, age, genetics, diet. Managed with metformin, diet, exercise."],
+    ["What is ADH and where is it made/released?","Anti-diuretic hormone (vasopressin) — synthesised in hypothalamic neurons; stored in and released by posterior pituitary gland. Released when blood osmolarity rises (detected by hypothalamic osmoreceptors)."],
+    ["How does ADH increase water reabsorption in the kidney?","ADH binds V2 receptors on collecting duct epithelial cells → activates adenylyl cyclase → cAMP → PKA → phosphorylates aquaporin-2 (AQP2) vesicles → inserted into apical membrane → water crosses into medullary interstitium → concentrated urine."],
+    ["What happens to urine volume and concentration when blood is hypertonic?","Blood osmolarity rises → osmoreceptors in hypothalamus → more ADH released → more AQP2 in collecting duct → maximum water reabsorption → small volume of concentrated urine."],
+    ["What is ultrafiltration in the nephron? What is filtered?","High hydrostatic pressure in glomerulus (from afferent arteriole) forces fluid out of capillaries into Bowman's capsule. Filtered: water, glucose, amino acids, urea, ions, small molecules. NOT: proteins, blood cells (too large)."],
+    ["What is the role of the loop of Henle?","Creates and maintains a salt (NaCl) concentration gradient in the renal medulla by countercurrent multiplication → drives water reabsorption from collecting duct when ADH present → enables production of hypertonic urine."],
+    ["What is selective reabsorption in the proximal convoluted tubule (PCT)?","ALL glucose and amino acids reabsorbed by active transport (Na⁺-linked cotransporters). ~70% of water by osmosis (following Na⁺). Some ions and urea. Urea stays in tubule → excreted."],
+    ["What is the RAAS system?","Low BP/low Na⁺ → juxtaglomerular cells release renin → converts angiotensinogen → angiotensin I → ACE (lung) → angiotensin II → constricts arterioles + stimulates aldosterone release (adrenal cortex) → Na⁺/water reabsorption → BP↑."],
+    ["What does aldosterone do?","Steroid hormone from adrenal cortex. Binds nuclear receptor in DCT/collecting duct cells → increases expression of Na⁺/K⁺ ATPase and Na⁺ channels → ↑ Na⁺ reabsorption + K⁺ secretion → water follows Na⁺ → ↑ blood volume and BP."],
+    ["What does HbA1c measure? Why is it used in diabetes?","Glycated haemoglobin — reflects average blood glucose over the past 2–3 months (lifetime of RBC). Normal <42 mmol/mol; diabetic >48. More reliable than single glucose measurement; used for diagnosis and monitoring."],
+    ["How do ectotherms regulate body temperature?","Behaviourally: basking in sun (absorb heat), seeking shade, nocturnal activity. No endogenous heat production → body temperature = environmental temperature. Lower metabolic cost but limited to warm environments."],
+    ["What is the hypothalamus's role in thermoregulation?","Acts as thermostat: receives input from peripheral and core thermoreceptors → compares to set point (37°C in humans) → activates effectors: vasodilation/vasoconstriction, sweating/shivering, piloerection, behavioural changes."],
+    ["How does the kidney respond to dehydration?","Blood osmolarity rises → hypothalamus detects → more ADH secreted → more AQP2 in collecting duct → maximum water reabsorption → very concentrated urine (up to 1200 mOsm/L in humans; up to 10,000 in Australian desert mice)."],
+    ["What are aquaporins? What controls their activity in the kidney?","Water channel proteins (AQP2 on apical membrane of collecting duct; AQP3/4 on basolateral). Number in apical membrane regulated by ADH: more ADH → more AQP2 inserted → more water reabsorption. Key mechanism in osmoregulation."]
+  ]
+},
+{
+  code:"D4.1",theme:"D",title:"Natural Selection",emoji:"🐦",
+  col:"#65a30d",ov:"rgba(38,60,5,0.76)",
+  img:"https://images.unsplash.com/photo-1504374975-b5e3e46e99aa?w=600&q=80",
+  desc:"Mechanisms of natural selection, types of selection, evidence, Hardy-Weinberg, genetic drift",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🌍 Darwin's Natural Selection</h3>
+<p><strong>Four requirements:</strong></p>
+<ol>
+<li><strong>Variation:</strong> heritable differences exist in a population (source: mutations, recombination)</li>
+<li><strong>Overproduction:</strong> more offspring than can survive (Malthus principle)</li>
+<li><strong>Competition:</strong> struggle for limited resources (food, mates, territory)</li>
+<li><strong>Differential survival/reproduction:</strong> individuals with advantageous traits survive → reproduce → pass alleles to offspring</li>
+</ol>
+<p>Natural selection acts on <strong>phenotype</strong>; evolution operates on <strong>allele frequencies</strong>.</p>
+</div>
+<div class="ns"><h3>⚖️ Types of Selection</h3>
+<table class="ntbl">
+<tr><th>Type</th><th>What is favoured</th><th>Effect on variation</th><th>Example</th></tr>
+<tr><td>Directional</td><td>One extreme phenotype</td><td>Decreases; mean shifts</td><td>Antibiotic resistance; industrial melanism</td></tr>
+<tr><td>Stabilising</td><td>Intermediate phenotype</td><td>Decreases; mean maintained</td><td>Human birth weight; lizard scale count</td></tr>
+<tr><td>Disruptive</td><td>Both extremes; against middle</td><td>Increases; bimodal distribution</td><td>Beak size in Pyrenestes (African finch)</td></tr>
+<tr><td>Sexual</td><td>Mating advantage</td><td>Can oppose natural selection</td><td>Peacock tail; stag antlers</td></tr>
+<tr><td>Balancing</td><td>Heterozygote advantage</td><td>Maintains multiple alleles</td><td>Sickle cell (HbA/HbS = malaria resistance)</td></tr>
+</table>
+</div>
+<div class="ns"><h3>🧮 Hardy-Weinberg and Genetic Drift <span class="hl-tag">HL</span></h3>
+<p><strong>H-W equation:</strong> p² + 2pq + q² = 1; p + q = 1. In a non-evolving population, allele and genotype frequencies remain constant. Any deviation → evolutionary force acting.</p>
+<p><strong>Genetic drift:</strong> random changes in allele frequency due to chance — more pronounced in small populations. May fix advantageous or deleterious alleles randomly.</p>
+<p><strong>Bottleneck effect:</strong> sudden population crash → small survivors may not represent original allele frequencies → reduced genetic diversity. Example: cheetah, northern elephant seal.</p>
+<p><strong>Founder effect:</strong> small group colonises new area → carries subset of original alleles → high frequency of rare alleles in isolated population. Example: Huntington's in Lake Maracaibo, Venezuela; Amish communities.</p>
+</div>`,
+  cards:[
+    ["State the four requirements for natural selection to occur","1. Heritable variation in population. 2. Overproduction of offspring. 3. Competition for limited resources. 4. Differential survival and reproduction — better-adapted individuals leave more offspring."],
+    ["What is stabilising selection? Give an example","Intermediate phenotype is favoured over both extremes → reduces variation, maintains mean. Example: human birth weight — very small or very large babies have higher mortality; average birth weight (~3.5 kg) has highest survival."],
+    ["What is directional selection? Give an example","One extreme phenotype favoured → mean shifts over time, variation decreases. Example: antibiotic resistance (bacteria with resistance survive treatment); industrial melanism (peppered moth — dark form favoured after industrialisation)."],
+    ["What is disruptive selection? What can it lead to?","Both extreme phenotypes favoured, intermediates selected against → bimodal distribution, increased variation. Can lead to speciation if extremes diverge far enough. Example: Pyrenestes (African finch) bill size, food preferences."],
+    ["What is balancing selection? Give an example","Maintains multiple alleles at high frequency — usually heterozygote advantage. Example: sickle cell (HbA HbS heterozygotes are more resistant to malaria than HbA HbA) → HbS maintained at ~20–40% in malaria-endemic populations."],
+    ["What is the Hardy-Weinberg equilibrium and what five conditions maintain it? (HL)","Allele frequencies remain constant generation after generation. Requires: large population, no mutation, no selection, random mating, no gene flow. If any violated → evolution is occurring."],
+    ["If the frequency of homozygous recessive genotype (q²) = 0.16, what is the carrier frequency (2pq)? (HL)","q = √0.16 = 0.4; p = 0.6; 2pq = 2(0.6)(0.4) = 0.48. So 48% of the population are expected to be carriers."],
+    ["What is genetic drift? How does it differ from natural selection?","Random change in allele frequency due to chance events (not related to fitness). More significant in small populations. Natural selection is non-random (favours adapted individuals); genetic drift is purely random."],
+    ["What is the bottleneck effect? Give an example","Population crash (disease, disaster) → very few survivors → limited allele diversity in new population. Example: cheetahs have very low genetic diversity (likely bottleneck ~10,000–12,000 years ago); northern elephant seals."],
+    ["What is the founder effect? Give an example","Small group establishes new population → only alleles present in founders carried forward → rare alleles may be at high frequency. Example: high frequency of Huntington's disease in Lake Maracaibo, Venezuela population."],
+    ["What evidence supports evolution by natural selection?","Direct observation (antibiotic resistance, Galapagos finch beak size changes after drought), fossil record (transitional fossils), comparative anatomy (homologous structures), molecular evidence (DNA/protein similarities), biogeography."],
+    ["What is sexual selection? How can it conflict with natural selection?","Selection based on mating success. Intersexual (mate choice, e.g. peahen chooses peacock tail) or intrasexual (competition, e.g. deer antlers). Can maintain elaborate traits that reduce survival (costly ornaments)."],
+    ["What is gene flow? How does it affect allele frequencies?","Movement of alleles between populations via migration. Introduces new alleles; homogenises allele frequencies between populations; reduces genetic differentiation. Counteracts divergence needed for speciation."],
+    ["What is an evolutionary bottleneck? What are its genetic consequences?","Sudden severe reduction in population size → loss of allelic diversity → reduced heterozygosity → increased homozygosity → increased risk of inbreeding depression → reduced adaptive potential."],
+    ["How does antibiotic resistance develop? Is this Darwinian evolution?","Yes — classic directional selection. Bacteria have natural variation (mutations). Antibiotic kills sensitive cells. Resistant mutants survive → reproduce → resistance allele increases in frequency over generations. No new mutations required."],
+    ["What is Müller's ratchet? (HL)","In asexual populations, harmful mutations accumulate irreversibly (ratchet clicks) because no recombination to remove them. Explains why sexual reproduction is evolutionarily advantageous despite its 'cost' (50% of offspring are male)."],
+    ["What is the molecular clock? How is it used? (HL)","Assumption that mutations accumulate at constant rate in certain genes (neutral mutations). By comparing sequence differences between species and dividing by mutation rate → estimate time since common ancestor. Used to date divergence events."],
+    ["What is frequency-dependent selection?","Fitness of a phenotype depends on its frequency in the population. Negative frequency-dependence: rare morphs have advantage (e.g. predators form search images → rare prey avoided) → maintains polymorphism."],
+    ["What is kin selection? How does it relate to inclusive fitness?","Natural selection acting on alleles that increase survival/reproduction of relatives (who share alleles). Hamilton's rule: altruism evolves if rB > C (r = relatedness, B = benefit to recipient, C = cost to actor). Inclusive fitness = personal + kin fitness."],
+    ["What distinguishes micro-evolution from macro-evolution?","Micro-evolution: changes in allele frequencies within a species over generations (observable). Macro-evolution: large-scale evolutionary changes over geological time leading to speciation and higher taxonomic differences."]
+  ]
+},
+{
+  code:"D4.2",theme:"D",title:"Speciation and Evolution",emoji:"🌳",
+  col:"#7c3aed",ov:"rgba(55,15,95,0.76)",
+  img:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=600&q=80",
+  desc:"Allopatric and sympatric speciation, reproductive isolation, phylogenetics, evidence for evolution",
+  hl:true,
+  notes:`
+<div class="ns"><h3>🌍 The Concept of Species</h3>
+<p><strong>Biological species concept (Mayr):</strong> a group of organisms that can interbreed to produce fertile offspring and are reproductively isolated from other groups.</p>
+<p><strong>Limitations:</strong> cannot be applied to asexual organisms, fossils, or allopatric populations. Alternative concepts: morphological species concept, phylogenetic/cladistic species concept (monophyletic group + diagnostic characters).</p>
+<p>Evolution = change in allele frequencies in a population over generations. Macro-evolution: large-scale evolutionary changes → new species, genera, families over geological time.</p>
+</div>
+<div class="ns"><h3>🔀 Speciation Mechanisms</h3>
+<p><strong>Allopatric speciation:</strong> geographic barrier (mountain, river, ocean) → populations isolated → accumulate genetic differences independently (different mutations, different selection pressures, genetic drift) → diverge → reproductive isolation even if geographic barrier removed.</p>
+<p><strong>Sympatric speciation:</strong> new species in same geographic area:</p>
+<ul>
+<li><strong>Polyploidy</strong> (most common in plants): allopolyploidy (interspecific hybridisation + chromosome doubling) → reproductively isolated immediately. Bread wheat (T. aestivum, hexaploid, 2n=42 = 3 ancestral genomes).</li>
+<li><strong>Ecological/host-race speciation:</strong> Rhagoletis flies (apple vs hawthorn host races → pre-mating isolation via habitat preference)</li>
+</ul>
+<p><strong>Reproductive isolation mechanisms:</strong> Pre-zygotic (habitat, temporal, behavioural, mechanical, gametic). Post-zygotic (hybrid inviability, hybrid sterility — e.g. mule).</p>
+</div>
+<div class="ns"><h3>🧬 Molecular Evolution and Phylogenetics <span class="hl-tag">HL</span></h3>
+<p><strong>Phylogenetic trees:</strong> depict evolutionary relationships. Based on: DNA sequences, protein sequences, morphology. Parsimony principle: simplest tree (fewest evolutionary changes) is preferred.</p>
+<p><strong>Molecular evidence:</strong> cytochrome c: humans and chimps differ by 0 AA; humans and horses differ by 12. rRNA sequences used to establish 3-domain system (Woese). HIV phylogenetics used in criminal cases.</p>
+<p><strong>Cladistics:</strong> classifies based on shared derived characters (synapomorphies) — produces monophyletic groups (clades). Traditional morphological classification (e.g. reptiles as a class) was paraphyletic — now replaced by molecular cladistics.</p>
+</div>`,
+  cards:[
+    ["Define the biological species concept. What are its limitations?","Species = group that can interbreed to produce fertile offspring and are reproductively isolated from other groups. Limitations: can't apply to asexual organisms, fossils, or allopatric populations; some 'species' can hybridise."],
+    ["What is allopatric speciation? Give an example","Geographic isolation (mountain, sea, river) → populations separated → different mutations + selection pressures + genetic drift → reproductive isolation develops → two species. Example: Darwin's finches on different Galapagos islands."],
+    ["What is sympatric speciation? Give two mechanisms","New species formed within the same geographic area. Mechanisms: 1) Polyploidy (especially plants — allopolyploidy instantly isolates new species). 2) Ecological specialisation/host-race formation (Rhagoletis flies)."],
+    ["What is allopolyploidy? How does it cause instant speciation?","Hybridisation between two species → sterile hybrid → chromosome doubling (polyploidy) → fertile allopolyploid with one chromosome set from each parent species → reproductively isolated from both parent species immediately."],
+    ["Give an example of a polyploid crop species","Bread wheat (Triticum aestivum): hexaploid (2n=6x=42) — result of hybridisation of three diploid grass species over thousands of years. Other examples: cotton, tobacco, strawberry, coffee."],
+    ["What are pre-zygotic reproductive isolation mechanisms? Give three","Prevent mating or fertilisation: habitat isolation (occupy different niches), temporal isolation (breed at different times), behavioural isolation (different courtship), mechanical isolation (incompatible genitalia), gametic isolation (gametes cannot fuse)."],
+    ["What are post-zygotic reproductive isolation mechanisms?","Occur after mating/fertilisation: hybrid inviability (hybrid embryo dies early), hybrid sterility (hybrid survives but is infertile — e.g. mule), hybrid breakdown (F2 offspring have reduced fitness)."],
+    ["What molecular evidence supports the theory of evolution?","DNA sequence comparisons (more closely related species → more similar), protein sequences (cytochrome c, haemoglobin), rRNA sequences (establish three-domain system), pseudogenes (shared non-functional sequences in related species)."],
+    ["How is cytochrome c used as evidence for evolution?","Cytochrome c amino acid sequences compared across species — more evolutionary distance → more differences. Chimps and humans: 0 differences; humans and horses: 12; humans and wheat: ~48. Closely matches fossil/morphological relationships."],
+    ["What is cladistics? How does it differ from traditional taxonomy? (HL)","Cladistics: classifies organisms based on shared DERIVED characteristics (synapomorphies) into monophyletic groups (clades). Traditional: based on overall similarity — can produce paraphyletic/polyphyletic groups. Molecular cladistics has revised many classifications."],
+    ["What is a monophyletic group (clade)?","A group containing an ancestor and ALL of its descendants. Defined by shared derived characters (synapomorphies). All members form a natural evolutionary unit. Example: birds within Dinosauria."],
+    ["What is convergent evolution? Why can it mislead phylogenetics?","Independent evolution of similar structures in unrelated lineages (analogous structures) due to similar selective pressures. Example: wings in birds and bats. If used in classification → incorrect grouping of unrelated organisms."],
+    ["What is adaptive radiation?","Rapid diversification of a single ancestral lineage into multiple species, each adapted to different ecological niches. Example: Darwin's finches (13+ species from one colonist); Hawaiian honeycreepers; cichlid fish in African Rift Lakes."],
+    ["What is a transitional fossil? Give an example","Fossil with characteristics of both ancestral and descendant groups — evidence for gradual evolution. Example: Archaeopteryx (features of dinosaurs: claws, teeth, bony tail + features of birds: feathers, wishbone)."],
+    ["How does the fossil record support evolution?","Shows progressive change over geological time; transitional fossils link major groups; appearance of new forms correlates with environmental changes; gives minimum ages for divergence events; distribution consistent with plate tectonics."],
+    ["What is vicariance? How does it differ from dispersal in allopatric speciation?","Vicariance: geographic barrier arises splitting an existing population (e.g. continental drift, volcanic island formation). Dispersal: individuals colonise a new area already separated from main population (e.g. island colonisation). Both lead to allopatric speciation."],
+    ["What is the molecular clock hypothesis? (HL)","Neutral mutations accumulate at roughly constant rate in certain genes. By measuring sequence divergence between species and applying the clock rate → estimate time since common ancestor. Calibrated using fossil dates. More accurate with multiple genes."],
+    ["What is the difference between anagenesis and cladogenesis?","Anagenesis: one lineage gradually transforms into a new species (no branching). Cladogenesis: one lineage splits into two or more new species (branching). Most evolution is cladogenesis."],
+    ["Why did Darwin's finches diversify so rapidly on the Galapagos? (HL)","Colonised islands with few competitors and diverse food sources (vacant niches) → strong directional selection for different beak shapes adapted to different foods → character displacement → multiple species from one ancestor. Classic adaptive radiation."],
+    ["What is a gene pool? How does speciation reduce gene flow between gene pools?","Gene pool: all alleles present in a population. Speciation (reproductive isolation) → gene flow between populations ceases → allele frequencies can diverge independently → genetic differentiation increases → new species."]
+  ]
+},
+{
+  code:"D4.3",theme:"D",title:"Extinction and Conservation",emoji:"🌿",
+  col:"#047857",ov:"rgba(5,65,40,0.76)",
+  img:"https://images.unsplash.com/photo-1504198266287-1659872e6590?w=600&q=80",
+  desc:"Causes and rates of extinction, biodiversity, conservation strategies, IUCN Red List, mass extinctions",
+  hl:true,
+  notes:`
+<div class="ns"><h3>💀 Extinction</h3>
+<p>A species is extinct when its last individual dies. Background extinction rate: ~1 species per million species per year. Current rate: estimated 100–1000× background rate (6th mass extinction driven by human activity).</p>
+<p><strong>Causes of extinction:</strong></p>
+<ul>
+<li>Habitat loss and fragmentation (largest cause) → reduced population size → inbreeding</li>
+<li>Overexploitation (hunting, fishing, trade)</li>
+<li>Invasive alien species (predation, competition, disease)</li>
+<li>Climate change (shifting ranges, phenological mismatches)</li>
+<li>Pollution (pesticides, plastics, heavy metals)</li>
+<li>Disease (chytrid fungus → amphibian decline; white-nose syndrome in bats)</li>
+</ul>
+</div>
+<div class="ns"><h3>📊 Measuring Biodiversity and IUCN Red List</h3>
+<p><strong>Biodiversity components:</strong> genetic diversity (allelic variation within species), species diversity (species richness and evenness), ecosystem diversity (variety of habitat types).</p>
+<p><strong>IUCN Red List categories:</strong> Least Concern → Near Threatened → Vulnerable → Endangered → Critically Endangered → Extinct in the Wild → Extinct. Criteria based on: population size, decline rate, geographic range, quantitative extinction probability.</p>
+<p><strong>Simpson's Diversity Index:</strong> D = 1 − Σ[n(n−1)/N(N−1)]. D ranges 0–1; higher value = greater diversity. Accounts for both species richness and evenness.</p>
+</div>
+<div class="ns"><h3>🛡️ Conservation Strategies <span class="hl-tag">HL</span></h3>
+<p><strong>In-situ conservation:</strong> protect organisms in their natural habitat. Methods: national parks/nature reserves, habitat corridors, buffer zones, protected marine areas (MPAs), rewilding (reintroduce keystone species).</p>
+<p><strong>Ex-situ conservation:</strong> protect organisms away from natural habitat. Methods: zoos/captive breeding, botanical gardens, seed banks (Svalbard Global Seed Vault: 1.3+ million accessions), cryopreservation of gametes/embryos.</p>
+<p><strong>Legislation:</strong> CITES (Convention on International Trade in Endangered Species), CBD (Convention on Biological Diversity), national wildlife laws. Challenges: enforcement in developing countries, poaching, bushmeat.</p>
+<div class="ib g"><div class="ib-lbl">Mass extinctions</div><p>Five mass extinctions in Earth's history. Permian-Triassic (~252 Ma): ~96% species lost. Cretaceous-Palaeogene (~66 Ma): non-avian dinosaurs + ~75% species (asteroid impact + volcanism). Background recovery: ~10 million years.</p></div>
+</div>`,
+  cards:[
+    ["What is the current rate of extinction compared to the background rate?","Current rate estimated at 100–1000× the natural background extinction rate (1 species/million species/year). Sometimes called the 6th mass extinction — driven primarily by human activities."],
+    ["List five main causes of extinction today","1. Habitat loss/fragmentation (largest cause). 2. Overexploitation (hunting, fishing). 3. Invasive species. 4. Climate change. 5. Pollution. 6. Disease. Often act synergistically."],
+    ["What are the three components of biodiversity?","1. Genetic diversity (allelic variation within populations/species). 2. Species diversity (number and relative abundance of species in an area). 3. Ecosystem diversity (variety of habitat and ecosystem types)."],
+    ["What are the IUCN Red List categories in order of increasing threat?","Least Concern → Near Threatened → Vulnerable → Endangered → Critically Endangered → Extinct in the Wild → Extinct. Based on criteria: population size/decline, range size, probability of extinction."],
+    ["What is Simpson's Index of Diversity? (HL)","D = 1 − Σ[n(n−1)/N(N−1)]. n = number of individuals of each species; N = total individuals. D ranges 0–1: 0 = no diversity (one species); 1 = maximum diversity. Accounts for both species richness and evenness."],
+    ["What is the difference between in-situ and ex-situ conservation?","In-situ: protect organisms in their natural habitat (national parks, marine reserves, wildlife corridors). Ex-situ: protect organisms outside their natural habitat (captive breeding, seed banks, botanical gardens)."],
+    ["What is the Svalbard Global Seed Vault? Why is it important?","Underground seed bank in Norway (−18°C permafrost) storing copies of seeds from >1.3 million crop varieties and wild plants — backup against local seed bank loss, natural disasters, or wars. Insurance for food security."],
+    ["What is CITES? How does it protect species?","Convention on International Trade in Endangered Species — international treaty regulating trade in wild animals and plants. Appendix I: trade banned (tigers, rhinos). Appendix II: regulated. Appendix III: national protection. 183 member countries."],
+    ["What is habitat fragmentation? How does it threaten species?","Habitat divided into isolated patches by roads, agriculture, urban areas → smaller populations → genetic isolation → inbreeding depression → reduced adaptive potential → edge effects → increased predation/invasion. Minimum viable population size exceeded."],
+    ["What is a wildlife corridor? Why is it important?","Strip of habitat linking isolated patches → allows animal movement between populations → reduces inbreeding → maintains gene flow → allows recolonisation if local extinction occurs → increases effective population size."],
+    ["What is rewilding? Give an example of its ecological effects (HL)","Reintroducing keystone species and allowing ecosystems to self-regulate. Example: reintroduction of wolves to Yellowstone (1995) → reduced elk overgrazing → riverbank vegetation recovered → rivers changed course (trophic cascade)."],
+    ["What are the five previous mass extinctions and when did they occur?","End-Ordovician (~443 Ma), Late Devonian (~375 Ma), Permian-Triassic (~252 Ma, worst: 96% extinct), End-Triassic (~201 Ma), Cretaceous-Palaeogene (~66 Ma, dinosaurs). Recovery ~10 million years each."],
+    ["What is the minimum viable population (MVP)? (HL)","The smallest population size that can persist in the wild for a given time period at a specific probability. Typically ~500–1000 individuals needed to maintain genetic diversity and avoid inbreeding depression over 100 years."],
+    ["What is genetic erosion and why is it a conservation concern?","Loss of genetic diversity within a species due to: small population size, inbreeding, genetic drift, bottlenecks. Reduced ability to adapt to new diseases, climate change, or other challenges → ↑ extinction risk."],
+    ["What is the Allee effect?","At very low population densities, reproductive success decreases (difficulty finding mates, reduced cooperative defence, inbreeding) → population growth rate becomes negative → accelerates extinction → population crash."],
+    ["What is an invasive species? Give an example and its impact (HL)","Non-native species introduced to a new area where it has no natural predators/competitors → rapid population growth → outcompetes natives, alters habitat. Example: cane toad in Australia → toxicity kills native predators (quolls, goannas)."],
+    ["Why are island species particularly vulnerable to extinction? (HL)","Small population sizes (low MVP), limited range, often endemic, lack of predator experience → easily overwhelmed by introduced predators/competitors, disease. Island species account for ~80% of recorded extinctions."],
+    ["What is the Convention on Biological Diversity (CBD)? (HL)","International treaty (1993) with three objectives: conservation of biodiversity, sustainable use of components, fair sharing of benefits from genetic resources. Nagoya Protocol: access and benefit sharing for genetic resources."],
+    ["How does climate change threaten biodiversity?","Shifts species ranges (poleward/upward) → habitat changes, range contractions; phenological mismatches (pollinators and flowers out of sync); coral bleaching (↑ sea temperature + acidification); extreme weather events; habitat loss (melting sea ice)."],
+    ["What is sustainable development in the context of conservation?","Meeting present human needs without compromising the ability of future generations to meet their own needs. Requires balancing economic development, social equity, and environmental protection — 17 UN Sustainable Development Goals (SDGs)."]
+  ]
+}
+];
+
+// ── Helpers ──
+const cf=v=>v||'#10b981';
+function h2r(hex,a){
+  if(hex.startsWith('rgba'))return hex;
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+// ── Render grid ──
+let filt='all';
+function filter(th,btn){
+  filt=th;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render(){
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  (filt==='all'?topics:topics.filter(t=>t.theme===filt)).forEach(t=>{
+    const d=document.createElement('div');
+    d.className='tile';
+    d.style.cssText=`--tc:${t.col};--tg:${h2r(t.col,0.18)}`;
+    d.onclick=()=>open(t.code);
+    d.innerHTML=`
+      <div class="tile-banner">
+        <img src="${t.img}" alt="${t.title}" loading="lazy" onerror="this.parentNode.style.background='${t.col}33'">
+        <div class="tile-ov" style="background:${t.ov}">
+          <div class="tile-code">${t.code} · Theme ${t.theme}</div>
+          <div class="tile-emoji">${t.emoji}</div>
+          <div class="tile-theme">${T[t.theme].name}</div>
+        </div>
+      </div>
+      <div class="tile-body">
+        ${t.hl?'<div class="hl-pill">HL Content</div>':''}
+        <div class="tile-name">${t.title}</div>
+        <div class="tile-desc">${t.desc}</div>
+        <div class="tile-foot">
+          <div class="ttags"><span class="ttag">Notes</span><span class="ttag">${t.cards.length} Cards</span></div>
+          <span class="tarrow" style="color:${t.col}">→</span>
+        </div>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+// ── Open topic ──
+let cur=null;
+function open(code){
+  cur=topics.find(t=>t.code===code);
+  const c=cur;
+  document.documentElement.style.setProperty('--active',c.col);
+  document.getElementById('home').style.display='none';
+  document.getElementById('topic').style.display='block';
+  document.getElementById('h-img').src=c.img;
+  document.getElementById('h-ov').style.background=`linear-gradient(110deg,${c.ov.replace('0.76','0.9')} 0%,${c.ov.replace('0.76','0.65')} 100%)`;
+  document.getElementById('h-emoji').textContent=c.emoji;
+  document.getElementById('h-badge').textContent=`${c.code} · Theme ${c.theme} — ${T[c.theme].name}`;
+  document.getElementById('h-title').textContent=c.title;
+  document.getElementById('h-sub').textContent=c.desc;
+  document.getElementById('fc-count').textContent=c.cards.length;
+  document.getElementById('fc-total').textContent=c.cards.length;
+  showTab('notes');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('topic').style.display='none';
+  cur=null;
+}
+
+function showTab(tab){
+  const nb=document.getElementById('t-notes'),fb=document.getElementById('t-fc');
+  const nv=document.getElementById('notes-view'),fv=document.getElementById('fc-view');
+  if(tab==='notes'){
+    nb.classList.add('active');fb.classList.remove('active');
+    nv.style.display='block';fv.style.display='none';
+    nv.innerHTML=`<div class="notes-body">${cur.notes}</div>`;
+  } else {
+    fb.classList.add('active');nb.classList.remove('active');
+    nv.style.display='none';fv.style.display='block';
+    buildCards();
+  }
+}
+
+function buildCards(){
+  const g=document.getElementById('cgrid');
+  g.innerHTML='';
+  cur.cards.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='fc';
+    d.innerHTML=`<div class="fc-in">
+      <div class="fc-f">
+        <div class="fc-num">Q ${String(i+1).padStart(2,'0')} / ${cur.cards.length}</div>
+        <div class="fc-q">${c[0]}</div>
+        <div class="fc-hint">Tap to reveal →</div>
+      </div>
+      <div class="fc-b">
+        <div class="fc-albl">Answer</div>
+        <div class="fc-a">${c[1]}</div>
+        <div class="fc-hint">Tap to flip back</div>
+      </div>
+    </div>`;
+    d.onclick=()=>d.classList.toggle('flipped');
+    g.appendChild(d);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
